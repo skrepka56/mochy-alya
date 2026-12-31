@@ -1,45 +1,49 @@
-const sharp=require('sharp'),fs=require('fs');
-(async()=>{
-const assets=await Promise.all(['station','blue','duet'].map(k=>sharp('module/art/'+k+'.webp').png().toBuffer()));
-let s='<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1500" height="808"><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#2a335a"/><stop offset=".56" stop-color="#16172d"/><stop offset="1" stop-color="#381f3b"/></linearGradient><linearGradient id="veil" x2="0" y2="1"><stop stop-color="#12152c" stop-opacity=".42"/><stop offset=".4" stop-color="#12152c" stop-opacity="0"/><stop offset=".65" stop-color="#111328" stop-opacity=".92"/><stop offset="1" stop-color="#101129"/></linearGradient></defs><rect width="1500" height="808" fill="url(#bg)"/>';
-function txt(x,y,t,size,c='#faf8ff',font='sans-serif',attr='font-weight="bold"'){s+='<text x="'+x+'" y="'+y+'" font-family="'+font+'" font-size="'+size+'" fill="'+c+'" '+attr+'>'+t+'</text>'}
-assets.push(await sharp('module/banner.webp').png().toBuffer())
-txt(64,103,'MOCHY MUSIC     /     03',16,'#ffc1d8','sans-serif','letter-spacing="3"')
-txt(54,300,'Alya',125,'white','sans-serif','font-weight="bold" letter-spacing="-7"')
-txt(60,428,'FM',146,'#ffb3ce','Liberation Serif','font-weight="bold" font-style="italic" letter-spacing="-5"')
-txt(66,514,'School radio club',25,'#d1d4ec','sans-serif','')
-txt(66,715,'SKREPKA56',14,'#bec5e5','sans-serif','letter-spacing="4"')
-for(let i=0;i<3;i++){
-let x=467+i*337,y=i===1?55:100;let accent=['#ffb3ce','#acdaff','#ffd2ac'][i]
-s+='<g transform="translate('+x+' '+y+')"><defs><clipPath id="c'+i+'"><rect width="309" height="620" rx="34"/></clipPath><clipPath id="p'+i+'"><rect x="16" y="79" width="277" height="222" rx="20"/></clipPath></defs><rect width="309" height="620" rx="34" fill="'+['#121532','#263557','#593546'][i]+'" stroke="#080918" stroke-width="10"/>';
-const pic=(j,x,y,w,h,clip)=>{s+='<image x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" preserveAspectRatio="xMidYMid slice" clip-path="url(#'+clip+i+')" xlink:href="data:image/png;base64,'+assets[j].toString('base64')+'"/>'}
-if(i===0){
- txt(20,54,'Alya FM',28)
- s+='<clipPath id="hero"><rect x="17" y="77" width="275" height="111" rx="18"/></clipPath><image x="17" y="77" width="275" height="111" clip-path="url(#hero)" preserveAspectRatio="xMidYMid slice" xlink:href="data:image/png;base64,'+assets[3].toString('base64')+'"/><rect x="17" y="204" width="275" height="42" fill="#ffffff15" rx="17"/><rect x="17" y="260" width="75" height="35" rx="15" fill="#ffb3ce23"/>'
- txt(36,230,'Search music',14,'#cecce2','sans-serif','')
- txt(30,282,'Recent',12,accent);txt(116,282,'Favorites',12);txt(218,282,'Discover',12)
- for(let j=0;j<3;j++){let y=321+j*69;pic(j,20,y,54,54,'c');txt(87,y+21,['First Snow','Open Window','Four Hands'][j],16);txt(87,y+41,'Studio Club',12,'#bec5e5');txt(265,y+29,'•••',10)}
- s+='<rect x="14" y="538" width="281" height="59" rx="25" fill="#ffffff13"/><circle cx="228" cy="568" r="18" fill="#ffb3ce"/><path d="M225 561v14m6-14v14" stroke="#18172a" stroke-width="4"/>'
- pic(0,27,548,39,39,'c');txt(78,572,'First Snow',14);txt(183,574,'♡',18,accent);txt(261,573,'▶',14);s+='</g>';continue}
- if(i===2)pic(0,0,0,309,620,'c')
-s+='<rect width="309" height="620" rx="34" fill="url(#veil)"/>'
-if(i===1){
- pic(3,16,79,277,115,'p')
- s+='<clipPath id="disc"><circle cx="154" cy="220" r="72"/></clipPath><circle cx="154" cy="220" r="94" fill="#121522" stroke="#353748" stroke-width="6"/><image x="82" y="148" width="144" height="144" clip-path="url(#disc)" preserveAspectRatio="xMidYMid slice" xlink:href="data:image/png;base64,'+assets[1].toString('base64')+'"/><circle cx="154" cy="220" r="10" fill="#121522"/>'}
-txt(154,39,['SIDE A   /   LAST TRAIN','FM   /   STUDIO','FM A   /   LAST TRAIN'][i],10,'white','sans-serif','text-anchor="middle" letter-spacing="2"')
-s+='<path d="M23 31l7 7 7-7M270 31h15m-15 7h15m-10-10v6m6 1v6" fill="none" stroke="white" stroke-width="2"/>'
-txt(20,337,'ALYA FM',10,accent)
-for(let k=0;k<33;k++){let h=4+Math.sin(k*k)**2*14;s+='<rect x="'+(111+k*5.4)+'" y="'+(333-h/2)+'" width="3" height="'+h+'" rx="1.5" fill="'+accent+'"/>'}
-pic(i,20,356,46,46,'c')
-txt(78,377,['First Snow','Open Window','Four Hands'][i],18)
-txt(78,397,'Studio Club',11,'#d3d6ec','sans-serif','')
-txt(261,390,'♡',24,accent)
-s+='<path d="M20 423H289" stroke="#51536a" stroke-width="4"/><path d="M20 423H138" stroke="'+accent+'" stroke-width="4"/>'
-txt(20,443,'0:12',10);txt(263,443,i?'0:26':'0:32',10)
-s+='<circle cx="155" cy="485" r="28" fill="'+accent+'"/><path d="M148 475v20m13 0v-20" stroke="#18172a" stroke-width="6"/><path fill="white" d="M92 476v18l-14-9Zm-17 0h2v18h-2ZM218 476v18l14-9Zm17 0h-2v18h2Z"/>'
-txt(23,492,'⇄',21);txt(267,492,'↻',21)
-for(let k=0;k<4;k++)s+='<circle cx="'+(37+k*78)+'" cy="553" r="17" fill="#292b43"/>'
-s+='<path d="M29 547h16v10H34l-5 4Z M109 551v5m4-10v14m4-11v9m4-7v5 M263 548h16m-16 5h16m-16 5h10" fill="none" stroke="white" stroke-width="1.6"/><path d="M186 553h2m4 0h2m4 0h2" stroke="white" stroke-width="3"/><path d="M39 600H270" stroke="#4e5067" stroke-width="3"/><path d="M39 600H181" stroke="#dae1fa" stroke-width="3"/></g>'
+const sharp=require('sharp'),fs=require('fs'),{glyph}=require('./icons.cjs')
+const img=p=>'data:image/webp;base64,'+fs.readFileSync(p).toString('base64')
+function screen(g){
+ const n=g?'gold':'ribbon',ink=g?'#fffaf8':'#100e11',a=g?'#ffba9e':'#c1091c',muted=g?'#eecfd5':'#161016',s=g?'g':'r'
+ let v='<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 500 1000" width="750" height="1500" data-kind="'+n+'"><defs><linearGradient id="glass'+s+'" x2="0" y2="1"><stop stop-color="#926272" stop-opacity=".62"/><stop offset="1" stop-color="#583749" stop-opacity=".57"/></linearGradient><clipPath id="frame'+s+'"><rect width="500" height="1000" rx="28"/></clipPath></defs><g clip-path="url(#frame'+s+')">'
+ function picture(p,x,y,w,h,cls=''){v+='<image class="'+cls+'" xlink:href="'+img(p)+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" preserveAspectRatio="xMidYMid slice"/>'}
+ function rect(x,y,w,h,r,c,ext=''){v+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'" '+ext+'/>'}
+ function txt(t,x,y,z,c=ink,b=false,i=false,anchor='start',cls=''){v+='<text class="'+cls+'" x="'+x+'" y="'+y+'" font-size="'+z+'" font-family="DM Sans, sans-serif" font-weight="'+(b?700:400)+'" font-style="'+(i?'italic':'normal')+'" fill="'+c+'" text-anchor="'+anchor+'">'+t+'</text>'}
+ function tap(name,start){v+=start?'<g data-action="'+name+'" role="button" aria-label="'+name+'" tabindex="0">':'</g>'}
+ function icon(id,x,y,z,c=ink,action=id){tap(action,true);rect(x-27,y-27,54,54,0,'transparent');v+='<g class="glyph" transform="translate('+(x-z/2)+' '+(y-z/2)+') scale('+z/24+')">'+glyph(id,c)+'</g>';tap()}
+ picture('module/art/'+n+'.webp',0,0,500,1000)
+ icon('down',40,35,27,g?ink:a);txt('Alya FM',250,40,30,g?ink:a,true,true,'middle');icon('more',460,35,29,g?ink:a)
+ if(g){
+ rect(0,408,500,270,0,'url(#fade)'.replace('url(#fade)','transparent'))
+ tap('lyrics',true);rect(24,460,452,211,10,'transparent')
+ txt('The signal turns to silver',44,505,22,muted,false,false,'start','before')
+ txt('Snow lands on',44,560,40,ink,true,false,'start','line1')
+ txt('your sleeve',44,604,40,ink,true,false,'start','line2')
+ txt('One more song before we leave',44,645,21,muted,false,false,'start','after');tap()
+ rect(17,685,466,267,29,'url(#glassg)','stroke="#eed9e1" stroke-opacity=".5"')
+ }
+ let x=g?41:25,y=g?704:651,w=g?92:108
+ v+='<clipPath id="thumb'+s+'"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+w+'" rx="9"/></clipPath><g clip-path="url(#thumb'+s+')">'
+ picture('snow.webp',x,y,w,w,'art');v+='</g>'
+ txt('First Snow',x+w+18,y+(g?34:49),g?31:50,ink,true,true,'start','title')
+ txt('Studio Club',x+w+18,y+(g?66:81),g?21:23,muted,false,false,'start','artist')
+ icon('like',g?441:455,y+w/2,36,a)
+ let sy=g?823:805,L=g?90:74,R=g?410:426,px=L+(R-L)*86/226
+ txt('1:26',g?39:24,sy+6,17,ink,false,false,'start','elapsed');txt('3:46',g?461:476,sy+6,17,ink,false,false,'end','length')
+ rect(L,sy-2.5,R-L,5,2.5,g?'#ac8792':'#e5bac2')
+ rect(L,sy-2.5,px-L,5,2.5,a,'class="played"')
+ v+='<g class="cursor" transform="translate('+px+' '+sy+')">'+(g?'<circle r="8" fill="'+a+'"/>':'<g transform="translate(-16 -16) scale(1.33)">'+glyph('bow',a)+'</g>')+'</g>'
+ rect(L,sy-20,R-L,40,0,'transparent','class="seek"')
+ let cy=g?888:880
+ icon('shuffle',g?68:53,cy,27);icon('previous',g?156:144,cy,31)
+ rect(g?211:196,cy-(g?39:36),g?78:108,g?78:72,38,a,'data-action="play"')
+ icon('pause',250,cy,38,g?'#472637':'#fff','play')
+ icon('next',g?344:356,cy,31);icon('repeat',g?432:447,cy,27)
+ if(!g){rect(24,943,452,1.4,0,ink);rect(250,954,1,31,0,ink)
+ for(let [key,name,xx] of [['lyrics','Lyrics',82],['queue','Queue',321]]){tap(key,true);rect(xx-40,945,183,53,0,'transparent');v+='<g transform="translate('+xx+' 959)">'+glyph(key,ink)+'</g>';txt(name,xx+32,978,19,ink,true);tap()}}
+ return v+'</g></svg>'
 }
-await sharp(Buffer.from(s+'</svg>')).png().toFile('players.png')
+let screens=[screen(false),screen(true)]
+let code=fs.readFileSync('demo.template.html','utf8').replace('@screens@',screens.join('')).replace('@songs@',JSON.stringify(['station','blue','duet'].map(x=>'data:audio/mpeg;base64,'+fs.readFileSync(x+'.mp3').toString('base64')))).replace('@icons@',JSON.stringify(Object.fromEntries(['play','pause'].map(k=>[k,glyph(k,'currentColor')]))))
+for(let k of ['400Regular','700Bold','700Bold_Italic'])code=code.replace('@'+k+'@',fs.readFileSync('module/fonts/DMSans_'+k+'.ttf').toString('base64'))
+fs.writeFileSync('mochy-alya.html',code+'<!--'+fs.readFileSync('module/fonts/OFL.txt','utf8')+'-->')
+;(async()=>{let inputs=await Promise.all(screens.map(async s=>{for(let v of s.match(/data:image\/webp;base64,[^"]+/g))s=s.replace(v,'data:image/png;base64,'+(await sharp(Buffer.from(v.split(',')[1],'base64')).png().toBuffer()).toString('base64'));return sharp(Buffer.from(s)).png().toBuffer()}))
+await sharp({create:{width:1560,height:1540,channels:3,background:'#dedde1'}}).composite(inputs.map((input,i)=>({input,left:20+770*i,top:20}))).png().toFile('players.png')
 })()

@@ -1,9 +1,9 @@
 {
   "id": "skrepka56.alya.afterhours",
   "name": "Alya FM",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "author": "skrepka56",
-  "description": "Your school radio room. Browse recent, favorite and offline tracks, open the live queue, or play a record in Studio.",
+  "description": "Red Ribbon with Alya and Golden Hour with Masha. Two player styles, live lyrics, album art and playback controls.",
   "icon": "icon.webp",
   "banner": "banner.webp",
   "flairs": [
@@ -37,45 +37,6 @@
       ]
     },
     {
-      "key": "snow",
-      "label": "Snowfall",
-      "type": "slider",
-      "min": 0,
-      "max": 1,
-      "step": 0.05,
-      "default": 0.2
-    },
-    {
-      "key": "flakes",
-      "label": "Snow over player",
-      "type": "toggle",
-      "default": "true"
-    },
-    {
-      "key": "wave",
-      "label": "Audio visualizer",
-      "type": "toggle",
-      "default": "true"
-    },
-    {
-      "key": "disc",
-      "label": "Round album art",
-      "type": "toggle",
-      "default": "false"
-    },
-    {
-      "key": "line",
-      "label": "Current lyric",
-      "type": "toggle",
-      "default": "false"
-    },
-    {
-      "key": "volume",
-      "label": "Volume control",
-      "type": "toggle",
-      "default": "false"
-    },
-    {
       "key": "studio",
       "label": "Alya FM home",
       "type": "toggle",
@@ -92,18 +53,6 @@
       "label": "Studio illustration",
       "type": "toggle",
       "default": "true"
-    },
-    {
-      "key": "peek",
-      "label": "Next track shortcut",
-      "type": "toggle",
-      "default": "true"
-    },
-    {
-      "key": "signal",
-      "label": "Audio details",
-      "type": "toggle",
-      "default": "false"
     },
     {
       "key": "dial",
@@ -148,8 +97,7 @@
   ],
   "font": {
     "regular": "fonts/DMSans_400Regular.ttf",
-    "bold": "fonts/DMSans_700Bold.ttf",
-    "scope": "app"
+    "bold": "fonts/DMSans_700Bold_Italic.ttf"
   },
   "theme": {
     "corners": "mochy",
@@ -250,211 +198,186 @@
     ]
   },
   "player": {
-    "id": "station",
-    "name": "Alya FM • Last Train",
-    "padding": 24,
+    "id": "ribbon",
+    "name": "Red Ribbon",
     "designWidth": 390,
-    "maxFit": 1.25,
-    "align": "center",
-    "background": [
-      {
-        "type": "image",
-        "image": "art/station.webp"
-      },
-      {
-        "type": "gradient",
-        "colors": [
-          "#63101935",
-          "#00101935",
-          "#06101935",
-          "#D90D1026",
-          "#FE0C0D20"
-        ]
-      }
-    ],
+    "maxFit": 1.45,
+    "background": {
+      "type": "image",
+      "image": "art/ribbon.webp"
+    },
     "dim": 0,
+    "padding": 20,
+    "align": "center",
     "handle": false,
-    "header": [
-      {
-        "type": "row",
-        "blocks": [
-          {
-            "type": "text",
-            "text": "FM A   /   LAST TRAIN",
-            "size": 11,
-            "color": "#FFFAFF",
-            "weight": "bold",
-            "align": "start",
-            "spacing": 0.1
-          },
-          {
-            "type": "button",
-            "action": "customise",
-            "size": 40,
-            "color": "#FFFAFF",
-            "fill": "#38111936"
-          }
-        ],
-        "gap": 0
-      }
-    ],
     "menuButton": {
       "side": "start",
-      "color": "#FFFAFF",
-      "fill": "#42101935"
+      "image": "ui/rdown.png",
+      "imageScale": 0.54,
+      "size": 38,
+      "color": "#C1091C",
+      "fill": "#00000000",
+      "turn": false
     },
-    "customise": {
-      "title": "Alya FM studio",
-      "settings": [
-        "accent",
-        "snow",
-        "flakes",
-        "wave",
-        "disc",
-        "line",
-        "volume",
-        "peek",
-        "signal"
-      ]
-    },
+    "header": [
+      {
+        "type": "text",
+        "text": "Alya FM",
+        "color": "#C1091C",
+        "size": 22,
+        "weight": "bold",
+        "align": "center",
+        "x": -5
+      },
+      {
+        "type": "button",
+        "action": "otherMenu",
+        "color": "#C1091C",
+        "fill": "#00000000",
+        "size": 38,
+        "image": "ui/rmore.png"
+      }
+    ],
     "blocks": [
       {
         "type": "space",
         "grow": true
       },
       {
-        "type": "row",
-        "blocks": [
-          {
-            "type": "text",
-            "text": "ALYA FM",
-            "size": 10,
-            "color": "$accent|#FFB3CE",
-            "weight": "bold",
-            "align": "start",
-            "spacing": 0.1,
-            "wrap": true
-          },
-          {
-            "type": "visualizer",
-            "style": "mirror",
-            "height": 22,
-            "count": 34,
-            "color": "$accent|#FFB3CE",
-            "fill": 0.65
-          }
-        ],
-        "gap": 14,
-        "when": "wave"
-      },
-      {
-        "type": "text",
-        "text": "{line}",
-        "color": "#FFFAFF",
-        "size": 15,
-        "lines": 1,
-        "align": "start",
-        "when": "line"
-      },
-      {
         "type": "space",
-        "size": 9
-      },
-      {
-        "type": "text",
-        "text": "{codec}   {khz}   {kbps}",
-        "size": 11,
-        "color": "$accent|#FFB3CE",
-        "when": "signal"
-      },
-      {
-        "type": "row",
-        "blocks": [
-          {
-            "type": "cover",
-            "width": 56,
-            "height": 56,
-            "corner": 13,
-            "shape": "circle",
-            "when": "disc"
-          },
-          {
-            "type": "cover",
-            "width": 56,
-            "height": 56,
-            "corner": 13,
-            "shape": "rounded",
-            "when": "!disc"
-          },
-          {
-            "type": "column",
-            "gap": 3,
-            "blocks": [
-              {
-                "type": "title",
-                "size": 21,
-                "weight": "bold",
-                "align": "start",
-                "color": "#FFFAFF",
-                "lines": 1
-              },
-              {
-                "type": "artist",
-                "size": 14,
-                "align": "start",
-                "color": "#DBDDF7"
-              }
-            ]
-          },
-          {
-            "type": "button",
-            "action": "like",
-            "size": 44,
-            "color": "#FFFAFF",
-            "fill": "#1AFFFFFF"
-          }
-        ],
-        "gap": 12
-      },
-      {
-        "type": "space",
-        "size": 12
+        "size": 1
       }
     ],
     "controls": {
-      "padding": 24,
+      "padding": 20,
       "blocks": [
         {
-          "type": "progress",
-          "style": "pill",
-          "seek": true,
-          "times": false,
-          "color": "$accent|#FFB3CE",
-          "track": "#45FFFFFF"
+          "type": "row",
+          "blocks": [
+            {
+              "type": "cover",
+              "width": 84,
+              "height": 84,
+              "corner": 8,
+              "shape": "rounded"
+            },
+            {
+              "type": "column",
+              "gap": 2,
+              "blocks": [
+                {
+                  "type": "title",
+                  "size": 30,
+                  "align": "start",
+                  "weight": "bold",
+                  "lines": 1,
+                  "color": "#100E10",
+                  "spacing": -0.045
+                },
+                {
+                  "type": "artist",
+                  "size": 18,
+                  "align": "start",
+                  "weight": "normal",
+                  "lines": 1,
+                  "color": "#24191A"
+                }
+              ]
+            },
+            {
+              "type": "button",
+              "action": "like",
+              "color": "#C1091C",
+              "fill": "#00000000",
+              "size": 44,
+              "imageOn": "ui/rlike.png"
+            }
+          ],
+          "gap": 12
+        },
+        {
+          "type": "space",
+          "size": 15
         },
         {
           "type": "row",
           "blocks": [
             {
-              "type": "time",
-              "show": "elapsed",
-              "align": "start",
-              "size": 12,
-              "color": "#DBDDF7"
+              "type": "box",
+              "width": 40,
+              "padding": 0,
+              "gap": 0,
+              "fill": "#00000000",
+              "corner": 0,
+              "blocks": [
+                {
+                  "type": "time",
+                  "show": "elapsed",
+                  "size": 12,
+                  "color": "#100E10",
+                  "align": "start"
+                }
+              ]
             },
             {
-              "type": "time",
-              "show": "length",
-              "align": "end",
-              "size": 12,
-              "color": "#DBDDF7"
+              "type": "stack",
+              "height": 30,
+              "blocks": [
+                {
+                  "type": "progress",
+                  "style": "line",
+                  "times": false,
+                  "seek": true,
+                  "color": "#C1091C",
+                  "track": "#E2BFC5"
+                },
+                {
+                  "type": "image",
+                  "image": "ui/rbow.png",
+                  "width": 25,
+                  "height": 25,
+                  "corner": 0,
+                  "fit": "fit",
+                  "animate": {
+                    "clock": "progress",
+                    "run": "always",
+                    "easing": "linear",
+                    "keyframes": {
+                      "from": {
+                        "x": -133.5
+                      },
+                      "to": {
+                        "x": 133.5
+                      }
+                    }
+                  }
+                }
+              ],
+              "align": "center"
+            },
+            {
+              "type": "box",
+              "width": 40,
+              "padding": 0,
+              "gap": 0,
+              "fill": "#00000000",
+              "corner": 0,
+              "blocks": [
+                {
+                  "type": "time",
+                  "show": "length",
+                  "size": 12,
+                  "color": "#100E10",
+                  "align": "end"
+                }
+              ]
             }
           ],
           "gap": 0
         },
         {
           "type": "space",
-          "size": 6
+          "size": 14
         },
         {
           "type": "row",
@@ -462,9 +385,11 @@
             {
               "type": "button",
               "action": "shuffle",
-              "size": 42,
-              "color": "#FCF7FF",
-              "fill": "#00000000"
+              "color": "#100E10",
+              "fill": "#00000000",
+              "size": 46,
+              "image": "ui/bshuffle.png",
+              "imageOn": "ui/rshuffle.png"
             },
             {
               "type": "space",
@@ -473,20 +398,33 @@
             {
               "type": "button",
               "action": "previous",
-              "size": 52,
-              "color": "#FCF7FF",
-              "fill": "#00000000"
+              "color": "#100E10",
+              "fill": "#00000000",
+              "size": 46,
+              "image": "ui/bprevious.png"
             },
             {
               "type": "space",
               "grow": true
             },
             {
-              "type": "button",
-              "action": "playPause",
-              "size": 70,
-              "color": "#101129",
-              "fill": "$accent|#FFB3CE"
+              "type": "box",
+              "width": 86,
+              "corner": 30,
+              "padding": 0,
+              "gap": 0,
+              "fill": "#C1091C",
+              "blocks": [
+                {
+                  "type": "button",
+                  "action": "playPause",
+                  "color": "#FFF9F6",
+                  "fill": "#C1091C",
+                  "size": 56,
+                  "image": "ui/wplay.png",
+                  "imageOn": "ui/wpause.png"
+                }
+              ]
             },
             {
               "type": "space",
@@ -495,9 +433,10 @@
             {
               "type": "button",
               "action": "next",
-              "size": 52,
-              "color": "#FCF7FF",
-              "fill": "#00000000"
+              "color": "#100E10",
+              "fill": "#00000000",
+              "size": 46,
+              "image": "ui/bnext.png"
             },
             {
               "type": "space",
@@ -506,324 +445,178 @@
             {
               "type": "button",
               "action": "repeat",
-              "size": 42,
-              "color": "#FCF7FF",
-              "fill": "#00000000"
+              "color": "#100E10",
+              "fill": "#00000000",
+              "size": 46,
+              "image": "ui/brepeat.png",
+              "imageOn": "ui/rrepeat.png"
             }
           ],
           "gap": 0
+        },
+        {
+          "type": "space",
+          "size": 18
+        },
+        {
+          "type": "shape",
+          "height": 1,
+          "color": "#100E10"
+        },
+        {
+          "type": "row",
+          "blocks": [
+            {
+              "type": "box",
+              "direction": "row",
+              "gap": 8,
+              "fill": "#00000000",
+              "padding": 0,
+              "corner": 10,
+              "height": 44,
+              "action": "lyrics",
+              "blocks": [
+                {
+                  "type": "space",
+                  "grow": true
+                },
+                {
+                  "type": "image",
+                  "image": "ui/blyrics.png",
+                  "width": 18,
+                  "height": 18,
+                  "corner": 0,
+                  "fit": "fit"
+                },
+                {
+                  "type": "text",
+                  "text": "Lyrics",
+                  "color": "#100E10",
+                  "size": 15,
+                  "wrap": true,
+                  "weight": "semibold"
+                },
+                {
+                  "type": "space",
+                  "grow": true
+                }
+              ]
+            },
+            {
+              "type": "shape",
+              "width": 1,
+              "height": 20,
+              "color": "#80504040"
+            },
+            {
+              "type": "box",
+              "direction": "row",
+              "gap": 8,
+              "fill": "#00000000",
+              "padding": 0,
+              "corner": 10,
+              "height": 44,
+              "action": "queue",
+              "blocks": [
+                {
+                  "type": "space",
+                  "grow": true
+                },
+                {
+                  "type": "image",
+                  "image": "ui/bqueue.png",
+                  "width": 18,
+                  "height": 18,
+                  "corner": 0,
+                  "fit": "fit"
+                },
+                {
+                  "type": "text",
+                  "text": "Queue",
+                  "color": "#100E10",
+                  "size": 15,
+                  "wrap": true,
+                  "weight": "semibold"
+                },
+                {
+                  "type": "space",
+                  "grow": true
+                }
+              ]
+            }
+          ],
+          "gap": 0
+        }
+      ]
+    },
+    "lyricsPage": {
+      "background": {
+        "type": "color",
+        "color": "#FCF6F0"
+      },
+      "padding": 22,
+      "dim": 0,
+      "blocks": [
+        {
+          "type": "lyrics",
+          "style": "flow",
+          "height": 360,
+          "align": "start",
+          "size": 22,
+          "active": "#C1091C",
+          "color": "#100E10",
+          "seek": true,
+          "linesAbove": 2,
+          "pastOpacity": 0.5,
+          "nextOpacity": 0.7,
+          "edgeFade": true,
+          "gap": 14,
+          "translation": true,
+          "sweep": true
+        }
+      ]
+    },
+    "queuePage": {
+      "background": {
+        "type": "color",
+        "color": "#FCF6F0"
+      },
+      "padding": 22,
+      "dim": 0,
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Queue",
+          "color": "#100E10",
+          "size": 24,
+          "weight": "bold",
+          "align": "start"
         },
         {
           "type": "space",
           "size": 12
         },
         {
-          "type": "row",
-          "blocks": [
-            {
-              "type": "button",
-              "action": "lyrics",
-              "size": 42,
-              "color": "#FFFAFF",
-              "fill": "#1AFFFFFF"
-            },
-            {
-              "type": "space",
-              "grow": true
-            },
-            {
-              "type": "button",
-              "action": "audioLab",
-              "size": 42,
-              "color": "#FFFAFF",
-              "fill": "#1AFFFFFF"
-            },
-            {
-              "type": "space",
-              "grow": true
-            },
-            {
-              "type": "button",
-              "action": "otherMenu",
-              "size": 42,
-              "color": "#FFFAFF",
-              "fill": "#1AFFFFFF"
-            },
-            {
-              "type": "space",
-              "grow": true
-            },
-            {
-              "type": "button",
-              "action": "queue",
-              "size": 42,
-              "color": "#FFFAFF",
-              "fill": "#1AFFFFFF"
-            }
-          ],
-          "gap": 0
-        },
-        {
-          "type": "space",
-          "size": 8
-        },
-        {
-          "type": "volume",
-          "style": "pill",
-          "icons": true,
-          "color": "#DBDDF7",
-          "track": "#30FFFFFF",
-          "when": "volume"
-        },
-        {
-          "type": "space",
-          "size": 8
-        },
-        {
-          "type": "column",
-          "when": "peek",
-          "gap": 0,
-          "blocks": [
-            {
-              "type": "box",
-              "action": "queue",
-              "corner": 19,
-              "padding": 10,
-              "glass": 16,
-              "fill": "#241E274A",
-              "stroke": 0.6,
-              "strokeColor": "#38FFFFFF",
-              "when": "@hasNext",
-              "blocks": [
-                {
-                  "type": "row",
-                  "gap": 10,
-                  "blocks": [
-                    {
-                      "type": "image",
-                      "image": "{nextCover}",
-                      "width": 34,
-                      "height": 34,
-                      "corner": 10
-                    },
-                    {
-                      "type": "text",
-                      "text": "NEXT",
-                      "wrap": true,
-                      "size": 10,
-                      "spacing": 0.12,
-                      "color": "$accent|#FFB3CE",
-                      "weight": "bold"
-                    },
-                    {
-                      "type": "text",
-                      "text": "{next}",
-                      "align": "start",
-                      "lines": 1,
-                      "size": 14,
-                      "color": "#FFFFFF"
-                    },
-                    {
-                      "type": "text",
-                      "text": "{nextLength}",
-                      "size": 11,
-                      "color": "#CFD4F1",
-                      "wrap": true
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "space",
-          "size": 4
-        }
-      ]
-    },
-    "lyricsPage": {
-      "background": [
-        {
-          "type": "image",
-          "image": "art/station.webp",
-          "blur": 34
-        },
-        {
-          "type": "color",
-          "color": "#D50F112A"
-        }
-      ],
-      "dim": 0,
-      "padding": 24,
-      "scroll": true,
-      "blocks": [
-        {
-          "type": "text",
-          "text": "LYRICS",
-          "size": 12,
-          "color": "$accent|#FFB3CE",
-          "weight": "bold",
-          "align": "start",
-          "spacing": 0.1
-        },
-        {
-          "type": "space",
-          "size": 15
-        },
-        {
-          "type": "row",
-          "blocks": [
-            {
-              "type": "cover",
-              "width": 46,
-              "height": 46,
-              "corner": 13,
-              "shape": "rounded"
-            },
-            {
-              "type": "column",
-              "gap": 3,
-              "blocks": [
-                {
-                  "type": "title",
-                  "size": 17,
-                  "weight": "bold",
-                  "align": "start",
-                  "color": "#FFFAFF",
-                  "lines": 1
-                },
-                {
-                  "type": "artist",
-                  "size": 14,
-                  "align": "start",
-                  "color": "#DBDDF7"
-                }
-              ]
-            }
-          ],
-          "gap": 12
-        },
-        {
-          "type": "space",
-          "size": 14
-        },
-        {
-          "type": "lyrics",
-          "style": "flow",
-          "height": 300,
-          "size": 23,
-          "weight": "bold",
-          "color": "#DBDDF7",
-          "active": "$accent|#FFB3CE",
-          "edgeFade": true,
-          "gap": 16,
-          "activeScale": 1.05,
-          "pastOpacity": 0.45,
-          "nextOpacity": 0.7,
-          "linesAbove": 2,
-          "sweep": true,
-          "translation": true,
-          "seek": true
-        }
-      ]
-    },
-    "queuePage": {
-      "background": [
-        {
-          "type": "image",
-          "image": "art/station.webp",
-          "blur": 34
-        },
-        {
-          "type": "color",
-          "color": "#D50F112A"
-        }
-      ],
-      "dim": 0,
-      "padding": 22,
-      "scroll": false,
-      "blocks": [
-        {
-          "type": "text",
-          "text": "UP NEXT",
-          "size": 12,
-          "color": "$accent|#FFB3CE",
-          "weight": "bold",
-          "align": "start",
-          "spacing": 0.1
-        },
-        {
-          "type": "space",
-          "size": 15
-        },
-        {
-          "type": "row",
-          "blocks": [
-            {
-              "type": "cover",
-              "width": 46,
-              "height": 46,
-              "corner": 13,
-              "shape": "rounded"
-            },
-            {
-              "type": "column",
-              "gap": 3,
-              "blocks": [
-                {
-                  "type": "title",
-                  "size": 17,
-                  "weight": "bold",
-                  "align": "start",
-                  "color": "#FFFAFF",
-                  "lines": 1
-                },
-                {
-                  "type": "artist",
-                  "size": 14,
-                  "align": "start",
-                  "color": "#DBDDF7"
-                }
-              ]
-            }
-          ],
-          "gap": 12
-        },
-        {
-          "type": "space",
-          "size": 14
-        },
-        {
           "type": "queue",
           "style": "mochy",
-          "nowPlaying": false,
-          "header": false
+          "nowPlaying": false
         }
       ]
     },
     "landscape": {
-      "background": [
-        {
-          "type": "image",
-          "image": "art/station.webp",
-          "blur": 34
-        },
-        {
-          "type": "color",
-          "color": "#D50F112A"
-        }
-      ],
+      "background": {
+        "type": "color",
+        "color": "#FCF6F0"
+      },
       "side": {
         "share": 0.44,
-        "height": 335,
         "blocks": [
           {
             "type": "image",
-            "image": "art/station.webp",
-            "height": 235,
-            "corner": 26,
-            "fit": "crop"
+            "image": "art/ribbon.webp",
+            "fit": "fit",
+            "corner": 16,
+            "height": 300
           }
         ]
       },
@@ -837,220 +630,87 @@
           "blocks": [
             {
               "type": "cover",
-              "width": 56,
-              "height": 56,
-              "corner": 13,
-              "shape": "circle",
-              "when": "disc"
-            },
-            {
-              "type": "cover",
-              "width": 56,
-              "height": 56,
-              "corner": 13,
-              "shape": "rounded",
-              "when": "!disc"
+              "width": 84,
+              "height": 84,
+              "corner": 8,
+              "shape": "rounded"
             },
             {
               "type": "column",
-              "gap": 3,
+              "gap": 2,
               "blocks": [
                 {
                   "type": "title",
-                  "size": 21,
-                  "weight": "bold",
+                  "size": 30,
                   "align": "start",
-                  "color": "#FFFAFF",
-                  "lines": 1
+                  "weight": "bold",
+                  "lines": 1,
+                  "color": "#100E10",
+                  "spacing": -0.045
                 },
                 {
                   "type": "artist",
-                  "size": 14,
+                  "size": 18,
                   "align": "start",
-                  "color": "#DBDDF7"
+                  "weight": "normal",
+                  "lines": 1,
+                  "color": "#24191A"
                 }
               ]
             },
             {
               "type": "button",
               "action": "like",
+              "color": "#C1091C",
+              "fill": "#00000000",
               "size": 44,
-              "color": "#FFFAFF",
-              "fill": "#1AFFFFFF"
+              "imageOn": "ui/rlike.png"
             }
           ],
           "gap": 12
         },
         {
           "type": "space",
-          "size": 8
+          "size": 6
         }
       ],
       "controls": {
-        "padding": 18,
+        "padding": 16,
         "blocks": [
           {
             "type": "progress",
-            "style": "pill",
-            "seek": true,
+            "style": "line",
+            "color": "#C1091C",
+            "track": "#70838190",
             "times": false,
-            "color": "$accent|#FFB3CE",
-            "track": "#45FFFFFF"
+            "seek": true
           },
           {
-            "type": "row",
-            "blocks": [
-              {
-                "type": "time",
-                "show": "elapsed",
-                "align": "start",
-                "size": 12,
-                "color": "#DBDDF7"
-              },
-              {
-                "type": "time",
-                "show": "length",
-                "align": "end",
-                "size": 12,
-                "color": "#DBDDF7"
-              }
-            ],
-            "gap": 0
-          },
-          {
-            "type": "space",
-            "size": 6
-          },
-          {
-            "type": "row",
-            "blocks": [
-              {
-                "type": "button",
-                "action": "shuffle",
-                "size": 42,
-                "color": "#FCF7FF",
-                "fill": "#00000000"
-              },
-              {
-                "type": "space",
-                "grow": true
-              },
-              {
-                "type": "button",
-                "action": "previous",
-                "size": 52,
-                "color": "#FCF7FF",
-                "fill": "#00000000"
-              },
-              {
-                "type": "space",
-                "grow": true
-              },
-              {
-                "type": "button",
-                "action": "playPause",
-                "size": 70,
-                "color": "#101129",
-                "fill": "$accent|#FFB3CE"
-              },
-              {
-                "type": "space",
-                "grow": true
-              },
-              {
-                "type": "button",
-                "action": "next",
-                "size": 52,
-                "color": "#FCF7FF",
-                "fill": "#00000000"
-              },
-              {
-                "type": "space",
-                "grow": true
-              },
-              {
-                "type": "button",
-                "action": "repeat",
-                "size": 42,
-                "color": "#FCF7FF",
-                "fill": "#00000000"
-              }
-            ],
-            "gap": 0
-          },
-          {
-            "type": "row",
-            "blocks": [
-              {
-                "type": "button",
-                "action": "lyrics",
-                "size": 42,
-                "color": "#FFFAFF",
-                "fill": "#1AFFFFFF"
-              },
-              {
-                "type": "space",
-                "grow": true
-              },
-              {
-                "type": "button",
-                "action": "audioLab",
-                "size": 42,
-                "color": "#FFFAFF",
-                "fill": "#1AFFFFFF"
-              },
-              {
-                "type": "space",
-                "grow": true
-              },
-              {
-                "type": "button",
-                "action": "otherMenu",
-                "size": 42,
-                "color": "#FFFAFF",
-                "fill": "#1AFFFFFF"
-              },
-              {
-                "type": "space",
-                "grow": true
-              },
-              {
-                "type": "button",
-                "action": "queue",
-                "size": 42,
-                "color": "#FFFAFF",
-                "fill": "#1AFFFFFF"
-              }
-            ],
-            "gap": 0
+            "type": "controls",
+            "style": "plain",
+            "size": 52,
+            "color": "#100E10"
           }
         ]
       }
     },
     "tablet": {
+      "background": {
+        "type": "color",
+        "color": "#FCF6F0"
+      },
       "side": {
-        "share": 0.45,
+        "share": 0.44,
         "blocks": [
           {
             "type": "image",
-            "image": "art/station.webp",
-            "height": 235,
-            "corner": 26,
-            "fit": "crop"
+            "image": "art/ribbon.webp",
+            "fit": "fit",
+            "corner": 16,
+            "height": 300
           }
         ]
       },
-      "background": [
-        {
-          "type": "image",
-          "image": "art/station.webp",
-          "blur": 34
-        },
-        {
-          "type": "color",
-          "color": "#D50F112A"
-        }
-      ],
       "blocks": [
         {
           "type": "space",
@@ -1061,690 +721,444 @@
           "blocks": [
             {
               "type": "cover",
-              "width": 56,
-              "height": 56,
-              "corner": 13,
-              "shape": "circle",
-              "when": "disc"
-            },
-            {
-              "type": "cover",
-              "width": 56,
-              "height": 56,
-              "corner": 13,
-              "shape": "rounded",
-              "when": "!disc"
+              "width": 84,
+              "height": 84,
+              "corner": 8,
+              "shape": "rounded"
             },
             {
               "type": "column",
-              "gap": 3,
+              "gap": 2,
               "blocks": [
                 {
                   "type": "title",
-                  "size": 21,
-                  "weight": "bold",
+                  "size": 30,
                   "align": "start",
-                  "color": "#FFFAFF",
-                  "lines": 1
+                  "weight": "bold",
+                  "lines": 1,
+                  "color": "#100E10",
+                  "spacing": -0.045
                 },
                 {
                   "type": "artist",
-                  "size": 14,
+                  "size": 18,
                   "align": "start",
-                  "color": "#DBDDF7"
+                  "weight": "normal",
+                  "lines": 1,
+                  "color": "#24191A"
                 }
               ]
             },
             {
               "type": "button",
               "action": "like",
+              "color": "#C1091C",
+              "fill": "#00000000",
               "size": 44,
-              "color": "#FFFAFF",
-              "fill": "#1AFFFFFF"
+              "imageOn": "ui/rlike.png"
             }
           ],
           "gap": 12
         },
         {
           "type": "space",
-          "size": 8
+          "size": 6
         }
-      ]
+      ],
+      "controls": {
+        "padding": 16,
+        "blocks": [
+          {
+            "type": "progress",
+            "style": "line",
+            "color": "#C1091C",
+            "track": "#70838190",
+            "times": false,
+            "seek": true
+          },
+          {
+            "type": "controls",
+            "style": "plain",
+            "size": 52,
+            "color": "#100E10"
+          }
+        ]
+      }
     }
   },
   "players": [
     {
-      "id": "studio",
-      "name": "Alya FM • Studio",
-      "padding": 24,
+      "id": "gold",
+      "name": "Golden Hour",
       "designWidth": 390,
-      "maxFit": 1.25,
-      "align": "center",
-      "background": [
-        {
-          "type": "coverBlur",
-          "blur": 52,
-          "dim": 0.48
-        },
-        {
-          "type": "gradient",
-          "colors": [
-            "#4D101329",
-            "#E10D1023"
-          ]
-        }
-      ],
+      "maxFit": 1.45,
+      "background": {
+        "type": "image",
+        "image": "art/gold.webp"
+      },
       "dim": 0,
+      "padding": 14,
+      "align": "center",
       "handle": false,
-      "header": [
-        {
-          "type": "row",
-          "blocks": [
-            {
-              "type": "text",
-              "text": "FM   /   STUDIO",
-              "size": 11,
-              "color": "#FFFAFF",
-              "weight": "bold",
-              "align": "start",
-              "spacing": 0.1
-            },
-            {
-              "type": "button",
-              "action": "customise",
-              "size": 40,
-              "color": "#FFFAFF",
-              "fill": "#38111936"
-            }
-          ],
-          "gap": 0
-        }
-      ],
       "menuButton": {
         "side": "start",
-        "color": "#FFFAFF",
-        "fill": "#42101935"
+        "image": "ui/wdown.png",
+        "imageScale": 0.54,
+        "size": 38,
+        "color": "#FFF9F6",
+        "fill": "#00000000",
+        "turn": false
       },
-      "customise": {
-        "title": "Alya FM studio",
-        "settings": [
-          "accent",
-          "snow",
-          "flakes",
-          "wave",
-          "disc",
-          "line",
-          "volume",
-          "peek",
-          "signal"
-        ]
-      },
+      "header": [
+        {
+          "type": "text",
+          "text": "Alya FM",
+          "color": "#FFF9F6",
+          "size": 22,
+          "weight": "bold",
+          "align": "center",
+          "x": -5
+        },
+        {
+          "type": "button",
+          "action": "otherMenu",
+          "color": "#FFF9F6",
+          "fill": "#00000000",
+          "size": 38,
+          "image": "ui/wmore.png"
+        }
+      ],
       "blocks": [
         {
           "type": "space",
           "grow": true
         },
         {
-          "type": "stack",
-          "height": 245,
+          "type": "box",
+          "padding": 9,
+          "gap": 8,
+          "corner": 0,
+          "fill": "#00000000",
+          "action": "lyrics",
+          "when": "@lyrics",
           "blocks": [
             {
-              "type": "image",
-              "image": "banner.webp",
-              "height": 132,
-              "corner": 20,
-              "y": -46
+              "type": "text",
+              "text": "{prevLine}",
+              "color": "#CCEBD4D9",
+              "size": 16,
+              "align": "start",
+              "lines": 1
             },
             {
-              "type": "cover",
-              "width": 172,
-              "height": 172,
-              "shape": "circle",
-              "spin": true,
-              "spinSpeed": 0.35,
-              "y": 28,
-              "shadow": true
+              "type": "text",
+              "text": "{line}",
+              "color": "#FFF9F6",
+              "size": 29,
+              "align": "start",
+              "lines": 2,
+              "weight": "bold",
+              "spacing": -0.025
             },
             {
-              "type": "shape",
-              "shape": "circle",
-              "width": 20,
-              "height": 20,
-              "color": "#101225",
-              "y": 28
+              "type": "text",
+              "text": "{nextLine}",
+              "color": "#CCEBD4D9",
+              "size": 16,
+              "align": "start",
+              "lines": 1
             }
           ]
         },
         {
           "type": "space",
-          "grow": true
-        },
-        {
-          "type": "row",
-          "blocks": [
-            {
-              "type": "text",
-              "text": "ALYA FM",
-              "size": 10,
-              "color": "$accent|#FFB3CE",
-              "weight": "bold",
-              "align": "start",
-              "spacing": 0.1,
-              "wrap": true
-            },
-            {
-              "type": "visualizer",
-              "style": "mirror",
-              "height": 22,
-              "count": 34,
-              "color": "$accent|#FFB3CE",
-              "fill": 0.65
-            }
-          ],
-          "gap": 14,
-          "when": "wave"
-        },
-        {
-          "type": "text",
-          "text": "{line}",
-          "color": "#FFFAFF",
-          "size": 15,
-          "lines": 1,
-          "align": "start",
-          "when": "line"
-        },
-        {
-          "type": "space",
-          "size": 9
-        },
-        {
-          "type": "text",
-          "text": "{codec}   {khz}   {kbps}",
-          "size": 11,
-          "color": "$accent|#FFB3CE",
-          "when": "signal"
-        },
-        {
-          "type": "row",
-          "blocks": [
-            {
-              "type": "cover",
-              "width": 56,
-              "height": 56,
-              "corner": 13,
-              "shape": "circle",
-              "when": "disc"
-            },
-            {
-              "type": "cover",
-              "width": 56,
-              "height": 56,
-              "corner": 13,
-              "shape": "rounded",
-              "when": "!disc"
-            },
-            {
-              "type": "column",
-              "gap": 3,
-              "blocks": [
-                {
-                  "type": "title",
-                  "size": 21,
-                  "weight": "bold",
-                  "align": "start",
-                  "color": "#FFFAFF",
-                  "lines": 1
-                },
-                {
-                  "type": "artist",
-                  "size": 14,
-                  "align": "start",
-                  "color": "#DBDDF7"
-                }
-              ]
-            },
-            {
-              "type": "button",
-              "action": "like",
-              "size": 44,
-              "color": "#FFFAFF",
-              "fill": "#1AFFFFFF"
-            }
-          ],
-          "gap": 12
-        },
-        {
-          "type": "space",
-          "size": 12
+          "size": 16
         }
       ],
       "controls": {
-        "padding": 24,
+        "padding": 14,
         "blocks": [
           {
-            "type": "progress",
-            "style": "pill",
-            "seek": true,
-            "times": false,
-            "color": "$accent|#FFB3CE",
-            "track": "#45FFFFFF"
-          },
-          {
-            "type": "row",
+            "type": "box",
+            "padding": 16,
+            "corner": 23,
+            "glass": 24,
+            "colors": [
+              "#945D384A",
+              "#913D293A"
+            ],
+            "stroke": 1,
+            "strokeColor": "#60F7DEE6",
+            "gap": 0,
             "blocks": [
               {
-                "type": "time",
-                "show": "elapsed",
-                "align": "start",
-                "size": 12,
-                "color": "#DBDDF7"
+                "type": "row",
+                "blocks": [
+                  {
+                    "type": "cover",
+                    "width": 72,
+                    "height": 72,
+                    "corner": 8,
+                    "shape": "rounded"
+                  },
+                  {
+                    "type": "column",
+                    "gap": 2,
+                    "blocks": [
+                      {
+                        "type": "title",
+                        "size": 23,
+                        "align": "start",
+                        "weight": "bold",
+                        "lines": 1,
+                        "color": "#FFF9F6",
+                        "spacing": -0.045
+                      },
+                      {
+                        "type": "artist",
+                        "size": 16,
+                        "align": "start",
+                        "weight": "normal",
+                        "lines": 1,
+                        "color": "#F6DFE4"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "button",
+                    "action": "like",
+                    "color": "#FFBA9E",
+                    "fill": "#00000000",
+                    "size": 44,
+                    "imageOn": "ui/glike.png"
+                  }
+                ],
+                "gap": 12
               },
               {
-                "type": "time",
-                "show": "length",
-                "align": "end",
-                "size": 12,
-                "color": "#DBDDF7"
+                "type": "space",
+                "size": 10
+              },
+              {
+                "type": "row",
+                "blocks": [
+                  {
+                    "type": "box",
+                    "width": 40,
+                    "padding": 0,
+                    "gap": 0,
+                    "fill": "#00000000",
+                    "corner": 0,
+                    "blocks": [
+                      {
+                        "type": "time",
+                        "show": "elapsed",
+                        "size": 12,
+                        "color": "#FFF9F6",
+                        "align": "start"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "stack",
+                    "height": 30,
+                    "blocks": [
+                      {
+                        "type": "progress",
+                        "style": "line",
+                        "times": false,
+                        "seek": true,
+                        "color": "#FFBA9E",
+                        "track": "#65FFFFFF"
+                      },
+                      {
+                        "type": "shape",
+                        "shape": "circle",
+                        "width": 13,
+                        "height": 13,
+                        "color": "#FFBA9E",
+                        "animate": {
+                          "clock": "progress",
+                          "run": "always",
+                          "easing": "linear",
+                          "keyframes": {
+                            "from": {
+                              "x": -123.5
+                            },
+                            "to": {
+                              "x": 123.5
+                            }
+                          }
+                        }
+                      }
+                    ],
+                    "align": "center"
+                  },
+                  {
+                    "type": "box",
+                    "width": 40,
+                    "padding": 0,
+                    "gap": 0,
+                    "fill": "#00000000",
+                    "corner": 0,
+                    "blocks": [
+                      {
+                        "type": "time",
+                        "show": "length",
+                        "size": 12,
+                        "color": "#FFF9F6",
+                        "align": "end"
+                      }
+                    ]
+                  }
+                ],
+                "gap": 0
+              },
+              {
+                "type": "space",
+                "size": 9
+              },
+              {
+                "type": "row",
+                "blocks": [
+                  {
+                    "type": "button",
+                    "action": "shuffle",
+                    "color": "#FFF9F6",
+                    "fill": "#00000000",
+                    "size": 46,
+                    "image": "ui/wshuffle.png",
+                    "imageOn": "ui/gshuffle.png"
+                  },
+                  {
+                    "type": "space",
+                    "grow": true
+                  },
+                  {
+                    "type": "button",
+                    "action": "previous",
+                    "color": "#FFF9F6",
+                    "fill": "#00000000",
+                    "size": 46,
+                    "image": "ui/wprevious.png"
+                  },
+                  {
+                    "type": "space",
+                    "grow": true
+                  },
+                  {
+                    "type": "button",
+                    "action": "playPause",
+                    "color": "#502235",
+                    "fill": "#FFBA9E",
+                    "size": 60,
+                    "image": "ui/dplay.png",
+                    "imageOn": "ui/dpause.png"
+                  },
+                  {
+                    "type": "space",
+                    "grow": true
+                  },
+                  {
+                    "type": "button",
+                    "action": "next",
+                    "color": "#FFF9F6",
+                    "fill": "#00000000",
+                    "size": 46,
+                    "image": "ui/wnext.png"
+                  },
+                  {
+                    "type": "space",
+                    "grow": true
+                  },
+                  {
+                    "type": "button",
+                    "action": "repeat",
+                    "color": "#FFF9F6",
+                    "fill": "#00000000",
+                    "size": 46,
+                    "image": "ui/wrepeat.png",
+                    "imageOn": "ui/grepeat.png"
+                  }
+                ],
+                "gap": 0
               }
-            ],
-            "gap": 0
+            ]
           },
           {
             "type": "space",
-            "size": 6
-          },
+            "size": 12
+          }
+        ]
+      },
+      "lyricsPage": {
+        "background": {
+          "type": "color",
+          "color": "#301829"
+        },
+        "padding": 22,
+        "dim": 0,
+        "blocks": [
           {
-            "type": "row",
-            "blocks": [
-              {
-                "type": "button",
-                "action": "shuffle",
-                "size": 42,
-                "color": "#FCF7FF",
-                "fill": "#00000000"
-              },
-              {
-                "type": "space",
-                "grow": true
-              },
-              {
-                "type": "button",
-                "action": "previous",
-                "size": 52,
-                "color": "#FCF7FF",
-                "fill": "#00000000"
-              },
-              {
-                "type": "space",
-                "grow": true
-              },
-              {
-                "type": "button",
-                "action": "playPause",
-                "size": 70,
-                "color": "#101129",
-                "fill": "$accent|#FFB3CE"
-              },
-              {
-                "type": "space",
-                "grow": true
-              },
-              {
-                "type": "button",
-                "action": "next",
-                "size": 52,
-                "color": "#FCF7FF",
-                "fill": "#00000000"
-              },
-              {
-                "type": "space",
-                "grow": true
-              },
-              {
-                "type": "button",
-                "action": "repeat",
-                "size": 42,
-                "color": "#FCF7FF",
-                "fill": "#00000000"
-              }
-            ],
-            "gap": 0
+            "type": "lyrics",
+            "style": "flow",
+            "height": 360,
+            "align": "start",
+            "size": 22,
+            "active": "#FFBA9E",
+            "color": "#FFF9F6",
+            "seek": true,
+            "linesAbove": 2,
+            "pastOpacity": 0.5,
+            "nextOpacity": 0.7,
+            "edgeFade": true,
+            "gap": 14,
+            "translation": true,
+            "sweep": true
+          }
+        ]
+      },
+      "queuePage": {
+        "background": {
+          "type": "color",
+          "color": "#301829"
+        },
+        "padding": 22,
+        "dim": 0,
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Queue",
+            "color": "#FFF9F6",
+            "size": 24,
+            "weight": "bold",
+            "align": "start"
           },
           {
             "type": "space",
             "size": 12
           },
           {
-            "type": "row",
-            "blocks": [
-              {
-                "type": "button",
-                "action": "lyrics",
-                "size": 42,
-                "color": "#FFFAFF",
-                "fill": "#1AFFFFFF"
-              },
-              {
-                "type": "space",
-                "grow": true
-              },
-              {
-                "type": "button",
-                "action": "audioLab",
-                "size": 42,
-                "color": "#FFFAFF",
-                "fill": "#1AFFFFFF"
-              },
-              {
-                "type": "space",
-                "grow": true
-              },
-              {
-                "type": "button",
-                "action": "otherMenu",
-                "size": 42,
-                "color": "#FFFAFF",
-                "fill": "#1AFFFFFF"
-              },
-              {
-                "type": "space",
-                "grow": true
-              },
-              {
-                "type": "button",
-                "action": "queue",
-                "size": 42,
-                "color": "#FFFAFF",
-                "fill": "#1AFFFFFF"
-              }
-            ],
-            "gap": 0
-          },
-          {
-            "type": "space",
-            "size": 8
-          },
-          {
-            "type": "volume",
-            "style": "pill",
-            "icons": true,
-            "color": "#DBDDF7",
-            "track": "#30FFFFFF",
-            "when": "volume"
-          },
-          {
-            "type": "space",
-            "size": 8
-          },
-          {
-            "type": "column",
-            "when": "peek",
-            "gap": 0,
-            "blocks": [
-              {
-                "type": "box",
-                "action": "queue",
-                "corner": 19,
-                "padding": 10,
-                "glass": 16,
-                "fill": "#241E274A",
-                "stroke": 0.6,
-                "strokeColor": "#38FFFFFF",
-                "when": "@hasNext",
-                "blocks": [
-                  {
-                    "type": "row",
-                    "gap": 10,
-                    "blocks": [
-                      {
-                        "type": "image",
-                        "image": "{nextCover}",
-                        "width": 34,
-                        "height": 34,
-                        "corner": 10
-                      },
-                      {
-                        "type": "text",
-                        "text": "NEXT",
-                        "wrap": true,
-                        "size": 10,
-                        "spacing": 0.12,
-                        "color": "$accent|#FFB3CE",
-                        "weight": "bold"
-                      },
-                      {
-                        "type": "text",
-                        "text": "{next}",
-                        "align": "start",
-                        "lines": 1,
-                        "size": 14,
-                        "color": "#FFFFFF"
-                      },
-                      {
-                        "type": "text",
-                        "text": "{nextLength}",
-                        "size": 11,
-                        "color": "#CFD4F1",
-                        "wrap": true
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "space",
-            "size": 4
-          }
-        ]
-      },
-      "lyricsPage": {
-        "background": [
-          {
-            "type": "image",
-            "image": "art/blue.webp",
-            "blur": 34
-          },
-          {
-            "type": "color",
-            "color": "#D50F112A"
-          }
-        ],
-        "dim": 0,
-        "padding": 24,
-        "scroll": true,
-        "blocks": [
-          {
-            "type": "text",
-            "text": "LYRICS",
-            "size": 12,
-            "color": "$accent|#FFB3CE",
-            "weight": "bold",
-            "align": "start",
-            "spacing": 0.1
-          },
-          {
-            "type": "space",
-            "size": 15
-          },
-          {
-            "type": "row",
-            "blocks": [
-              {
-                "type": "cover",
-                "width": 46,
-                "height": 46,
-                "corner": 13,
-                "shape": "rounded"
-              },
-              {
-                "type": "column",
-                "gap": 3,
-                "blocks": [
-                  {
-                    "type": "title",
-                    "size": 17,
-                    "weight": "bold",
-                    "align": "start",
-                    "color": "#FFFAFF",
-                    "lines": 1
-                  },
-                  {
-                    "type": "artist",
-                    "size": 14,
-                    "align": "start",
-                    "color": "#DBDDF7"
-                  }
-                ]
-              }
-            ],
-            "gap": 12
-          },
-          {
-            "type": "space",
-            "size": 14
-          },
-          {
-            "type": "lyrics",
-            "style": "flow",
-            "height": 300,
-            "size": 23,
-            "weight": "bold",
-            "color": "#DBDDF7",
-            "active": "$accent|#FFB3CE",
-            "edgeFade": true,
-            "gap": 16,
-            "activeScale": 1.05,
-            "pastOpacity": 0.45,
-            "nextOpacity": 0.7,
-            "linesAbove": 2,
-            "sweep": true,
-            "translation": true,
-            "seek": true
-          }
-        ]
-      },
-      "queuePage": {
-        "background": [
-          {
-            "type": "image",
-            "image": "art/blue.webp",
-            "blur": 34
-          },
-          {
-            "type": "color",
-            "color": "#D50F112A"
-          }
-        ],
-        "dim": 0,
-        "padding": 22,
-        "scroll": false,
-        "blocks": [
-          {
-            "type": "text",
-            "text": "UP NEXT",
-            "size": 12,
-            "color": "$accent|#FFB3CE",
-            "weight": "bold",
-            "align": "start",
-            "spacing": 0.1
-          },
-          {
-            "type": "space",
-            "size": 15
-          },
-          {
-            "type": "row",
-            "blocks": [
-              {
-                "type": "cover",
-                "width": 46,
-                "height": 46,
-                "corner": 13,
-                "shape": "rounded"
-              },
-              {
-                "type": "column",
-                "gap": 3,
-                "blocks": [
-                  {
-                    "type": "title",
-                    "size": 17,
-                    "weight": "bold",
-                    "align": "start",
-                    "color": "#FFFAFF",
-                    "lines": 1
-                  },
-                  {
-                    "type": "artist",
-                    "size": 14,
-                    "align": "start",
-                    "color": "#DBDDF7"
-                  }
-                ]
-              }
-            ],
-            "gap": 12
-          },
-          {
-            "type": "space",
-            "size": 14
-          },
-          {
             "type": "queue",
             "style": "mochy",
-            "nowPlaying": false,
-            "header": false
+            "nowPlaying": false
           }
         ]
       },
       "landscape": {
-        "background": [
-          {
-            "type": "image",
-            "image": "art/blue.webp",
-            "blur": 34
-          },
-          {
-            "type": "color",
-            "color": "#D50F112A"
-          }
-        ],
+        "background": {
+          "type": "color",
+          "color": "#301829"
+        },
         "side": {
           "share": 0.44,
-          "height": 335,
           "blocks": [
             {
-              "type": "stack",
-              "height": 245,
-              "blocks": [
-                {
-                  "type": "image",
-                  "image": "banner.webp",
-                  "height": 132,
-                  "corner": 20,
-                  "y": -46
-                },
-                {
-                  "type": "cover",
-                  "width": 172,
-                  "height": 172,
-                  "shape": "circle",
-                  "spin": true,
-                  "spinSpeed": 0.35,
-                  "y": 28,
-                  "shadow": true
-                },
-                {
-                  "type": "shape",
-                  "shape": "circle",
-                  "width": 20,
-                  "height": 20,
-                  "color": "#101225",
-                  "y": 28
-                }
-              ]
+              "type": "image",
+              "image": "art/gold.webp",
+              "fit": "fit",
+              "corner": 16,
+              "height": 300
             }
           ]
         },
@@ -1758,1117 +1172,87 @@
             "blocks": [
               {
                 "type": "cover",
-                "width": 56,
-                "height": 56,
-                "corner": 13,
-                "shape": "circle",
-                "when": "disc"
-              },
-              {
-                "type": "cover",
-                "width": 56,
-                "height": 56,
-                "corner": 13,
-                "shape": "rounded",
-                "when": "!disc"
+                "width": 72,
+                "height": 72,
+                "corner": 8,
+                "shape": "rounded"
               },
               {
                 "type": "column",
-                "gap": 3,
+                "gap": 2,
                 "blocks": [
                   {
                     "type": "title",
-                    "size": 21,
-                    "weight": "bold",
+                    "size": 23,
                     "align": "start",
-                    "color": "#FFFAFF",
-                    "lines": 1
+                    "weight": "bold",
+                    "lines": 1,
+                    "color": "#FFF9F6",
+                    "spacing": -0.045
                   },
                   {
                     "type": "artist",
-                    "size": 14,
+                    "size": 16,
                     "align": "start",
-                    "color": "#DBDDF7"
+                    "weight": "normal",
+                    "lines": 1,
+                    "color": "#F6DFE4"
                   }
                 ]
               },
               {
                 "type": "button",
                 "action": "like",
+                "color": "#FFBA9E",
+                "fill": "#00000000",
                 "size": 44,
-                "color": "#FFFAFF",
-                "fill": "#1AFFFFFF"
+                "imageOn": "ui/glike.png"
               }
             ],
             "gap": 12
-          },
-          {
-            "type": "space",
-            "size": 8
-          }
-        ],
-        "controls": {
-          "padding": 18,
-          "blocks": [
-            {
-              "type": "progress",
-              "style": "pill",
-              "seek": true,
-              "times": false,
-              "color": "$accent|#FFB3CE",
-              "track": "#45FFFFFF"
-            },
-            {
-              "type": "row",
-              "blocks": [
-                {
-                  "type": "time",
-                  "show": "elapsed",
-                  "align": "start",
-                  "size": 12,
-                  "color": "#DBDDF7"
-                },
-                {
-                  "type": "time",
-                  "show": "length",
-                  "align": "end",
-                  "size": 12,
-                  "color": "#DBDDF7"
-                }
-              ],
-              "gap": 0
-            },
-            {
-              "type": "space",
-              "size": 6
-            },
-            {
-              "type": "row",
-              "blocks": [
-                {
-                  "type": "button",
-                  "action": "shuffle",
-                  "size": 42,
-                  "color": "#FCF7FF",
-                  "fill": "#00000000"
-                },
-                {
-                  "type": "space",
-                  "grow": true
-                },
-                {
-                  "type": "button",
-                  "action": "previous",
-                  "size": 52,
-                  "color": "#FCF7FF",
-                  "fill": "#00000000"
-                },
-                {
-                  "type": "space",
-                  "grow": true
-                },
-                {
-                  "type": "button",
-                  "action": "playPause",
-                  "size": 70,
-                  "color": "#101129",
-                  "fill": "$accent|#FFB3CE"
-                },
-                {
-                  "type": "space",
-                  "grow": true
-                },
-                {
-                  "type": "button",
-                  "action": "next",
-                  "size": 52,
-                  "color": "#FCF7FF",
-                  "fill": "#00000000"
-                },
-                {
-                  "type": "space",
-                  "grow": true
-                },
-                {
-                  "type": "button",
-                  "action": "repeat",
-                  "size": 42,
-                  "color": "#FCF7FF",
-                  "fill": "#00000000"
-                }
-              ],
-              "gap": 0
-            },
-            {
-              "type": "row",
-              "blocks": [
-                {
-                  "type": "button",
-                  "action": "lyrics",
-                  "size": 42,
-                  "color": "#FFFAFF",
-                  "fill": "#1AFFFFFF"
-                },
-                {
-                  "type": "space",
-                  "grow": true
-                },
-                {
-                  "type": "button",
-                  "action": "audioLab",
-                  "size": 42,
-                  "color": "#FFFAFF",
-                  "fill": "#1AFFFFFF"
-                },
-                {
-                  "type": "space",
-                  "grow": true
-                },
-                {
-                  "type": "button",
-                  "action": "otherMenu",
-                  "size": 42,
-                  "color": "#FFFAFF",
-                  "fill": "#1AFFFFFF"
-                },
-                {
-                  "type": "space",
-                  "grow": true
-                },
-                {
-                  "type": "button",
-                  "action": "queue",
-                  "size": 42,
-                  "color": "#FFFAFF",
-                  "fill": "#1AFFFFFF"
-                }
-              ],
-              "gap": 0
-            }
-          ]
-        }
-      },
-      "tablet": {
-        "side": {
-          "share": 0.45,
-          "blocks": [
-            {
-              "type": "stack",
-              "height": 245,
-              "blocks": [
-                {
-                  "type": "image",
-                  "image": "banner.webp",
-                  "height": 132,
-                  "corner": 20,
-                  "y": -46
-                },
-                {
-                  "type": "cover",
-                  "width": 172,
-                  "height": 172,
-                  "shape": "circle",
-                  "spin": true,
-                  "spinSpeed": 0.35,
-                  "y": 28,
-                  "shadow": true
-                },
-                {
-                  "type": "shape",
-                  "shape": "circle",
-                  "width": 20,
-                  "height": 20,
-                  "color": "#101225",
-                  "y": 28
-                }
-              ]
-            }
-          ]
-        },
-        "background": [
-          {
-            "type": "image",
-            "image": "art/blue.webp",
-            "blur": 34
-          },
-          {
-            "type": "color",
-            "color": "#D50F112A"
-          }
-        ],
-        "blocks": [
-          {
-            "type": "space",
-            "grow": true
-          },
-          {
-            "type": "row",
-            "blocks": [
-              {
-                "type": "cover",
-                "width": 56,
-                "height": 56,
-                "corner": 13,
-                "shape": "circle",
-                "when": "disc"
-              },
-              {
-                "type": "cover",
-                "width": 56,
-                "height": 56,
-                "corner": 13,
-                "shape": "rounded",
-                "when": "!disc"
-              },
-              {
-                "type": "column",
-                "gap": 3,
-                "blocks": [
-                  {
-                    "type": "title",
-                    "size": 21,
-                    "weight": "bold",
-                    "align": "start",
-                    "color": "#FFFAFF",
-                    "lines": 1
-                  },
-                  {
-                    "type": "artist",
-                    "size": 14,
-                    "align": "start",
-                    "color": "#DBDDF7"
-                  }
-                ]
-              },
-              {
-                "type": "button",
-                "action": "like",
-                "size": 44,
-                "color": "#FFFAFF",
-                "fill": "#1AFFFFFF"
-              }
-            ],
-            "gap": 12
-          },
-          {
-            "type": "space",
-            "size": 8
-          }
-        ]
-      }
-    },
-    {
-      "id": "blue",
-      "name": "Alya FM • Blue Hour",
-      "padding": 24,
-      "designWidth": 390,
-      "maxFit": 1.25,
-      "align": "center",
-      "background": [
-        {
-          "type": "image",
-          "image": "art/blue.webp",
-          "blur": 42
-        },
-        {
-          "type": "gradient",
-          "colors": [
-            "#86203D75",
-            "#E8101227",
-            "#FF0C0D20"
-          ]
-        }
-      ],
-      "dim": 0,
-      "handle": false,
-      "header": [
-        {
-          "type": "row",
-          "blocks": [
-            {
-              "type": "text",
-              "text": "FM B   /   BLUE HOUR",
-              "size": 11,
-              "color": "#FFFAFF",
-              "weight": "bold",
-              "align": "start",
-              "spacing": 0.1
-            },
-            {
-              "type": "button",
-              "action": "customise",
-              "size": 40,
-              "color": "#FFFAFF",
-              "fill": "#38111936"
-            }
-          ],
-          "gap": 0
-        }
-      ],
-      "menuButton": {
-        "side": "start",
-        "color": "#FFFAFF",
-        "fill": "#42101935"
-      },
-      "customise": {
-        "title": "Alya FM studio",
-        "settings": [
-          "accent",
-          "snow",
-          "flakes",
-          "wave",
-          "disc",
-          "line",
-          "volume",
-          "peek",
-          "signal"
-        ]
-      },
-      "blocks": [
-        {
-          "type": "space",
-          "grow": true
-        },
-        {
-          "type": "image",
-          "image": "art/blue.webp",
-          "height": 216,
-          "corner": 26,
-          "fit": "crop"
-        },
-        {
-          "type": "space",
-          "grow": true
-        },
-        {
-          "type": "row",
-          "blocks": [
-            {
-              "type": "text",
-              "text": "ALYA FM",
-              "size": 10,
-              "color": "$accent|#FFB3CE",
-              "weight": "bold",
-              "align": "start",
-              "spacing": 0.1,
-              "wrap": true
-            },
-            {
-              "type": "visualizer",
-              "style": "mirror",
-              "height": 22,
-              "count": 34,
-              "color": "$accent|#FFB3CE",
-              "fill": 0.65
-            }
-          ],
-          "gap": 14,
-          "when": "wave"
-        },
-        {
-          "type": "text",
-          "text": "{line}",
-          "color": "#FFFAFF",
-          "size": 15,
-          "lines": 1,
-          "align": "start",
-          "when": "line"
-        },
-        {
-          "type": "space",
-          "size": 9
-        },
-        {
-          "type": "text",
-          "text": "{codec}   {khz}   {kbps}",
-          "size": 11,
-          "color": "$accent|#FFB3CE",
-          "when": "signal"
-        },
-        {
-          "type": "row",
-          "blocks": [
-            {
-              "type": "cover",
-              "width": 56,
-              "height": 56,
-              "corner": 13,
-              "shape": "circle",
-              "when": "disc"
-            },
-            {
-              "type": "cover",
-              "width": 56,
-              "height": 56,
-              "corner": 13,
-              "shape": "rounded",
-              "when": "!disc"
-            },
-            {
-              "type": "column",
-              "gap": 3,
-              "blocks": [
-                {
-                  "type": "title",
-                  "size": 21,
-                  "weight": "bold",
-                  "align": "start",
-                  "color": "#FFFAFF",
-                  "lines": 1
-                },
-                {
-                  "type": "artist",
-                  "size": 14,
-                  "align": "start",
-                  "color": "#DBDDF7"
-                }
-              ]
-            },
-            {
-              "type": "button",
-              "action": "like",
-              "size": 44,
-              "color": "#FFFAFF",
-              "fill": "#1AFFFFFF"
-            }
-          ],
-          "gap": 12
-        },
-        {
-          "type": "space",
-          "size": 12
-        }
-      ],
-      "controls": {
-        "padding": 24,
-        "blocks": [
-          {
-            "type": "progress",
-            "style": "pill",
-            "seek": true,
-            "times": false,
-            "color": "$accent|#FFB3CE",
-            "track": "#45FFFFFF"
-          },
-          {
-            "type": "row",
-            "blocks": [
-              {
-                "type": "time",
-                "show": "elapsed",
-                "align": "start",
-                "size": 12,
-                "color": "#DBDDF7"
-              },
-              {
-                "type": "time",
-                "show": "length",
-                "align": "end",
-                "size": 12,
-                "color": "#DBDDF7"
-              }
-            ],
-            "gap": 0
           },
           {
             "type": "space",
             "size": 6
-          },
-          {
-            "type": "row",
-            "blocks": [
-              {
-                "type": "button",
-                "action": "shuffle",
-                "size": 42,
-                "color": "#FCF7FF",
-                "fill": "#00000000"
-              },
-              {
-                "type": "space",
-                "grow": true
-              },
-              {
-                "type": "button",
-                "action": "previous",
-                "size": 52,
-                "color": "#FCF7FF",
-                "fill": "#00000000"
-              },
-              {
-                "type": "space",
-                "grow": true
-              },
-              {
-                "type": "button",
-                "action": "playPause",
-                "size": 70,
-                "color": "#101129",
-                "fill": "$accent|#FFB3CE"
-              },
-              {
-                "type": "space",
-                "grow": true
-              },
-              {
-                "type": "button",
-                "action": "next",
-                "size": 52,
-                "color": "#FCF7FF",
-                "fill": "#00000000"
-              },
-              {
-                "type": "space",
-                "grow": true
-              },
-              {
-                "type": "button",
-                "action": "repeat",
-                "size": 42,
-                "color": "#FCF7FF",
-                "fill": "#00000000"
-              }
-            ],
-            "gap": 0
-          },
-          {
-            "type": "space",
-            "size": 12
-          },
-          {
-            "type": "row",
-            "blocks": [
-              {
-                "type": "button",
-                "action": "lyrics",
-                "size": 42,
-                "color": "#FFFAFF",
-                "fill": "#1AFFFFFF"
-              },
-              {
-                "type": "space",
-                "grow": true
-              },
-              {
-                "type": "button",
-                "action": "audioLab",
-                "size": 42,
-                "color": "#FFFAFF",
-                "fill": "#1AFFFFFF"
-              },
-              {
-                "type": "space",
-                "grow": true
-              },
-              {
-                "type": "button",
-                "action": "otherMenu",
-                "size": 42,
-                "color": "#FFFAFF",
-                "fill": "#1AFFFFFF"
-              },
-              {
-                "type": "space",
-                "grow": true
-              },
-              {
-                "type": "button",
-                "action": "queue",
-                "size": 42,
-                "color": "#FFFAFF",
-                "fill": "#1AFFFFFF"
-              }
-            ],
-            "gap": 0
-          },
-          {
-            "type": "space",
-            "size": 8
-          },
-          {
-            "type": "volume",
-            "style": "pill",
-            "icons": true,
-            "color": "#DBDDF7",
-            "track": "#30FFFFFF",
-            "when": "volume"
-          },
-          {
-            "type": "space",
-            "size": 8
-          },
-          {
-            "type": "column",
-            "when": "peek",
-            "gap": 0,
-            "blocks": [
-              {
-                "type": "box",
-                "action": "queue",
-                "corner": 19,
-                "padding": 10,
-                "glass": 16,
-                "fill": "#241E274A",
-                "stroke": 0.6,
-                "strokeColor": "#38FFFFFF",
-                "when": "@hasNext",
-                "blocks": [
-                  {
-                    "type": "row",
-                    "gap": 10,
-                    "blocks": [
-                      {
-                        "type": "image",
-                        "image": "{nextCover}",
-                        "width": 34,
-                        "height": 34,
-                        "corner": 10
-                      },
-                      {
-                        "type": "text",
-                        "text": "NEXT",
-                        "wrap": true,
-                        "size": 10,
-                        "spacing": 0.12,
-                        "color": "$accent|#FFB3CE",
-                        "weight": "bold"
-                      },
-                      {
-                        "type": "text",
-                        "text": "{next}",
-                        "align": "start",
-                        "lines": 1,
-                        "size": 14,
-                        "color": "#FFFFFF"
-                      },
-                      {
-                        "type": "text",
-                        "text": "{nextLength}",
-                        "size": 11,
-                        "color": "#CFD4F1",
-                        "wrap": true
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "space",
-            "size": 4
-          }
-        ]
-      },
-      "lyricsPage": {
-        "background": [
-          {
-            "type": "image",
-            "image": "art/blue.webp",
-            "blur": 34
-          },
-          {
-            "type": "color",
-            "color": "#D50F112A"
-          }
-        ],
-        "dim": 0,
-        "padding": 24,
-        "scroll": true,
-        "blocks": [
-          {
-            "type": "text",
-            "text": "LYRICS",
-            "size": 12,
-            "color": "$accent|#FFB3CE",
-            "weight": "bold",
-            "align": "start",
-            "spacing": 0.1
-          },
-          {
-            "type": "space",
-            "size": 15
-          },
-          {
-            "type": "row",
-            "blocks": [
-              {
-                "type": "cover",
-                "width": 46,
-                "height": 46,
-                "corner": 13,
-                "shape": "rounded"
-              },
-              {
-                "type": "column",
-                "gap": 3,
-                "blocks": [
-                  {
-                    "type": "title",
-                    "size": 17,
-                    "weight": "bold",
-                    "align": "start",
-                    "color": "#FFFAFF",
-                    "lines": 1
-                  },
-                  {
-                    "type": "artist",
-                    "size": 14,
-                    "align": "start",
-                    "color": "#DBDDF7"
-                  }
-                ]
-              }
-            ],
-            "gap": 12
-          },
-          {
-            "type": "space",
-            "size": 14
-          },
-          {
-            "type": "lyrics",
-            "style": "flow",
-            "height": 300,
-            "size": 23,
-            "weight": "bold",
-            "color": "#DBDDF7",
-            "active": "$accent|#FFB3CE",
-            "edgeFade": true,
-            "gap": 16,
-            "activeScale": 1.05,
-            "pastOpacity": 0.45,
-            "nextOpacity": 0.7,
-            "linesAbove": 2,
-            "sweep": true,
-            "translation": true,
-            "seek": true
-          }
-        ]
-      },
-      "queuePage": {
-        "background": [
-          {
-            "type": "image",
-            "image": "art/blue.webp",
-            "blur": 34
-          },
-          {
-            "type": "color",
-            "color": "#D50F112A"
-          }
-        ],
-        "dim": 0,
-        "padding": 22,
-        "scroll": false,
-        "blocks": [
-          {
-            "type": "text",
-            "text": "UP NEXT",
-            "size": 12,
-            "color": "$accent|#FFB3CE",
-            "weight": "bold",
-            "align": "start",
-            "spacing": 0.1
-          },
-          {
-            "type": "space",
-            "size": 15
-          },
-          {
-            "type": "row",
-            "blocks": [
-              {
-                "type": "cover",
-                "width": 46,
-                "height": 46,
-                "corner": 13,
-                "shape": "rounded"
-              },
-              {
-                "type": "column",
-                "gap": 3,
-                "blocks": [
-                  {
-                    "type": "title",
-                    "size": 17,
-                    "weight": "bold",
-                    "align": "start",
-                    "color": "#FFFAFF",
-                    "lines": 1
-                  },
-                  {
-                    "type": "artist",
-                    "size": 14,
-                    "align": "start",
-                    "color": "#DBDDF7"
-                  }
-                ]
-              }
-            ],
-            "gap": 12
-          },
-          {
-            "type": "space",
-            "size": 14
-          },
-          {
-            "type": "queue",
-            "style": "mochy",
-            "nowPlaying": false,
-            "header": false
-          }
-        ]
-      },
-      "landscape": {
-        "background": [
-          {
-            "type": "image",
-            "image": "art/blue.webp",
-            "blur": 34
-          },
-          {
-            "type": "color",
-            "color": "#D50F112A"
-          }
-        ],
-        "side": {
-          "share": 0.44,
-          "height": 335,
-          "blocks": [
-            {
-              "type": "image",
-              "image": "art/blue.webp",
-              "height": 235,
-              "corner": 26,
-              "fit": "crop"
-            }
-          ]
-        },
-        "blocks": [
-          {
-            "type": "space",
-            "grow": true
-          },
-          {
-            "type": "row",
-            "blocks": [
-              {
-                "type": "cover",
-                "width": 56,
-                "height": 56,
-                "corner": 13,
-                "shape": "circle",
-                "when": "disc"
-              },
-              {
-                "type": "cover",
-                "width": 56,
-                "height": 56,
-                "corner": 13,
-                "shape": "rounded",
-                "when": "!disc"
-              },
-              {
-                "type": "column",
-                "gap": 3,
-                "blocks": [
-                  {
-                    "type": "title",
-                    "size": 21,
-                    "weight": "bold",
-                    "align": "start",
-                    "color": "#FFFAFF",
-                    "lines": 1
-                  },
-                  {
-                    "type": "artist",
-                    "size": 14,
-                    "align": "start",
-                    "color": "#DBDDF7"
-                  }
-                ]
-              },
-              {
-                "type": "button",
-                "action": "like",
-                "size": 44,
-                "color": "#FFFAFF",
-                "fill": "#1AFFFFFF"
-              }
-            ],
-            "gap": 12
-          },
-          {
-            "type": "space",
-            "size": 8
           }
         ],
         "controls": {
-          "padding": 18,
+          "padding": 16,
           "blocks": [
             {
               "type": "progress",
-              "style": "pill",
-              "seek": true,
+              "style": "line",
+              "color": "#FFBA9E",
+              "track": "#70838190",
               "times": false,
-              "color": "$accent|#FFB3CE",
-              "track": "#45FFFFFF"
+              "seek": true
             },
             {
-              "type": "row",
-              "blocks": [
-                {
-                  "type": "time",
-                  "show": "elapsed",
-                  "align": "start",
-                  "size": 12,
-                  "color": "#DBDDF7"
-                },
-                {
-                  "type": "time",
-                  "show": "length",
-                  "align": "end",
-                  "size": 12,
-                  "color": "#DBDDF7"
-                }
-              ],
-              "gap": 0
-            },
-            {
-              "type": "space",
-              "size": 6
-            },
-            {
-              "type": "row",
-              "blocks": [
-                {
-                  "type": "button",
-                  "action": "shuffle",
-                  "size": 42,
-                  "color": "#FCF7FF",
-                  "fill": "#00000000"
-                },
-                {
-                  "type": "space",
-                  "grow": true
-                },
-                {
-                  "type": "button",
-                  "action": "previous",
-                  "size": 52,
-                  "color": "#FCF7FF",
-                  "fill": "#00000000"
-                },
-                {
-                  "type": "space",
-                  "grow": true
-                },
-                {
-                  "type": "button",
-                  "action": "playPause",
-                  "size": 70,
-                  "color": "#101129",
-                  "fill": "$accent|#FFB3CE"
-                },
-                {
-                  "type": "space",
-                  "grow": true
-                },
-                {
-                  "type": "button",
-                  "action": "next",
-                  "size": 52,
-                  "color": "#FCF7FF",
-                  "fill": "#00000000"
-                },
-                {
-                  "type": "space",
-                  "grow": true
-                },
-                {
-                  "type": "button",
-                  "action": "repeat",
-                  "size": 42,
-                  "color": "#FCF7FF",
-                  "fill": "#00000000"
-                }
-              ],
-              "gap": 0
-            },
-            {
-              "type": "row",
-              "blocks": [
-                {
-                  "type": "button",
-                  "action": "lyrics",
-                  "size": 42,
-                  "color": "#FFFAFF",
-                  "fill": "#1AFFFFFF"
-                },
-                {
-                  "type": "space",
-                  "grow": true
-                },
-                {
-                  "type": "button",
-                  "action": "audioLab",
-                  "size": 42,
-                  "color": "#FFFAFF",
-                  "fill": "#1AFFFFFF"
-                },
-                {
-                  "type": "space",
-                  "grow": true
-                },
-                {
-                  "type": "button",
-                  "action": "otherMenu",
-                  "size": 42,
-                  "color": "#FFFAFF",
-                  "fill": "#1AFFFFFF"
-                },
-                {
-                  "type": "space",
-                  "grow": true
-                },
-                {
-                  "type": "button",
-                  "action": "queue",
-                  "size": 42,
-                  "color": "#FFFAFF",
-                  "fill": "#1AFFFFFF"
-                }
-              ],
-              "gap": 0
+              "type": "controls",
+              "style": "plain",
+              "size": 52,
+              "color": "#FFF9F6"
             }
           ]
         }
       },
       "tablet": {
+        "background": {
+          "type": "color",
+          "color": "#301829"
+        },
         "side": {
-          "share": 0.45,
+          "share": 0.44,
           "blocks": [
             {
               "type": "image",
-              "image": "art/blue.webp",
-              "height": 235,
-              "corner": 26,
-              "fit": "crop"
+              "image": "art/gold.webp",
+              "fit": "fit",
+              "corner": 16,
+              "height": 300
             }
           ]
         },
-        "background": [
-          {
-            "type": "image",
-            "image": "art/blue.webp",
-            "blur": 34
-          },
-          {
-            "type": "color",
-            "color": "#D50F112A"
-          }
-        ],
         "blocks": [
           {
             "type": "space",
@@ -2879,948 +1263,83 @@
             "blocks": [
               {
                 "type": "cover",
-                "width": 56,
-                "height": 56,
-                "corner": 13,
-                "shape": "circle",
-                "when": "disc"
-              },
-              {
-                "type": "cover",
-                "width": 56,
-                "height": 56,
-                "corner": 13,
-                "shape": "rounded",
-                "when": "!disc"
+                "width": 72,
+                "height": 72,
+                "corner": 8,
+                "shape": "rounded"
               },
               {
                 "type": "column",
-                "gap": 3,
+                "gap": 2,
                 "blocks": [
                   {
                     "type": "title",
-                    "size": 21,
-                    "weight": "bold",
+                    "size": 23,
                     "align": "start",
-                    "color": "#FFFAFF",
-                    "lines": 1
+                    "weight": "bold",
+                    "lines": 1,
+                    "color": "#FFF9F6",
+                    "spacing": -0.045
                   },
                   {
                     "type": "artist",
-                    "size": 14,
+                    "size": 16,
                     "align": "start",
-                    "color": "#DBDDF7"
+                    "weight": "normal",
+                    "lines": 1,
+                    "color": "#F6DFE4"
                   }
                 ]
               },
               {
                 "type": "button",
                 "action": "like",
+                "color": "#FFBA9E",
+                "fill": "#00000000",
                 "size": 44,
-                "color": "#FFFAFF",
-                "fill": "#1AFFFFFF"
+                "imageOn": "ui/glike.png"
               }
             ],
             "gap": 12
-          },
-          {
-            "type": "space",
-            "size": 8
-          }
-        ]
-      }
-    },
-    {
-      "id": "duet",
-      "name": "Alya FM • Piano Duet",
-      "padding": 24,
-      "designWidth": 390,
-      "maxFit": 1.25,
-      "align": "center",
-      "background": [
-        {
-          "type": "image",
-          "image": "art/duet.webp",
-          "blur": 42
-        },
-        {
-          "type": "gradient",
-          "colors": [
-            "#97643354",
-            "#E8101227",
-            "#FF0C0D20"
-          ]
-        }
-      ],
-      "dim": 0,
-      "handle": false,
-      "header": [
-        {
-          "type": "row",
-          "blocks": [
-            {
-              "type": "text",
-              "text": "FM C   /   PIANO DUET",
-              "size": 11,
-              "color": "#FFFAFF",
-              "weight": "bold",
-              "align": "start",
-              "spacing": 0.1
-            },
-            {
-              "type": "button",
-              "action": "customise",
-              "size": 40,
-              "color": "#FFFAFF",
-              "fill": "#38111936"
-            }
-          ],
-          "gap": 0
-        }
-      ],
-      "menuButton": {
-        "side": "start",
-        "color": "#FFFAFF",
-        "fill": "#42101935"
-      },
-      "customise": {
-        "title": "Alya FM studio",
-        "settings": [
-          "accent",
-          "snow",
-          "flakes",
-          "wave",
-          "disc",
-          "line",
-          "volume",
-          "peek",
-          "signal"
-        ]
-      },
-      "blocks": [
-        {
-          "type": "space",
-          "grow": true
-        },
-        {
-          "type": "image",
-          "image": "art/duet.webp",
-          "height": 216,
-          "corner": 26,
-          "fit": "crop"
-        },
-        {
-          "type": "space",
-          "grow": true
-        },
-        {
-          "type": "row",
-          "blocks": [
-            {
-              "type": "text",
-              "text": "ALYA FM",
-              "size": 10,
-              "color": "$accent|#FFB3CE",
-              "weight": "bold",
-              "align": "start",
-              "spacing": 0.1,
-              "wrap": true
-            },
-            {
-              "type": "visualizer",
-              "style": "mirror",
-              "height": 22,
-              "count": 34,
-              "color": "$accent|#FFB3CE",
-              "fill": 0.65
-            }
-          ],
-          "gap": 14,
-          "when": "wave"
-        },
-        {
-          "type": "text",
-          "text": "{line}",
-          "color": "#FFFAFF",
-          "size": 15,
-          "lines": 1,
-          "align": "start",
-          "when": "line"
-        },
-        {
-          "type": "space",
-          "size": 9
-        },
-        {
-          "type": "text",
-          "text": "{codec}   {khz}   {kbps}",
-          "size": 11,
-          "color": "$accent|#FFB3CE",
-          "when": "signal"
-        },
-        {
-          "type": "row",
-          "blocks": [
-            {
-              "type": "cover",
-              "width": 56,
-              "height": 56,
-              "corner": 13,
-              "shape": "circle",
-              "when": "disc"
-            },
-            {
-              "type": "cover",
-              "width": 56,
-              "height": 56,
-              "corner": 13,
-              "shape": "rounded",
-              "when": "!disc"
-            },
-            {
-              "type": "column",
-              "gap": 3,
-              "blocks": [
-                {
-                  "type": "title",
-                  "size": 21,
-                  "weight": "bold",
-                  "align": "start",
-                  "color": "#FFFAFF",
-                  "lines": 1
-                },
-                {
-                  "type": "artist",
-                  "size": 14,
-                  "align": "start",
-                  "color": "#DBDDF7"
-                }
-              ]
-            },
-            {
-              "type": "button",
-              "action": "like",
-              "size": 44,
-              "color": "#FFFAFF",
-              "fill": "#1AFFFFFF"
-            }
-          ],
-          "gap": 12
-        },
-        {
-          "type": "space",
-          "size": 12
-        }
-      ],
-      "controls": {
-        "padding": 24,
-        "blocks": [
-          {
-            "type": "progress",
-            "style": "pill",
-            "seek": true,
-            "times": false,
-            "color": "$accent|#FFB3CE",
-            "track": "#45FFFFFF"
-          },
-          {
-            "type": "row",
-            "blocks": [
-              {
-                "type": "time",
-                "show": "elapsed",
-                "align": "start",
-                "size": 12,
-                "color": "#DBDDF7"
-              },
-              {
-                "type": "time",
-                "show": "length",
-                "align": "end",
-                "size": 12,
-                "color": "#DBDDF7"
-              }
-            ],
-            "gap": 0
           },
           {
             "type": "space",
             "size": 6
-          },
-          {
-            "type": "row",
-            "blocks": [
-              {
-                "type": "button",
-                "action": "shuffle",
-                "size": 42,
-                "color": "#FCF7FF",
-                "fill": "#00000000"
-              },
-              {
-                "type": "space",
-                "grow": true
-              },
-              {
-                "type": "button",
-                "action": "previous",
-                "size": 52,
-                "color": "#FCF7FF",
-                "fill": "#00000000"
-              },
-              {
-                "type": "space",
-                "grow": true
-              },
-              {
-                "type": "button",
-                "action": "playPause",
-                "size": 70,
-                "color": "#101129",
-                "fill": "$accent|#FFB3CE"
-              },
-              {
-                "type": "space",
-                "grow": true
-              },
-              {
-                "type": "button",
-                "action": "next",
-                "size": 52,
-                "color": "#FCF7FF",
-                "fill": "#00000000"
-              },
-              {
-                "type": "space",
-                "grow": true
-              },
-              {
-                "type": "button",
-                "action": "repeat",
-                "size": 42,
-                "color": "#FCF7FF",
-                "fill": "#00000000"
-              }
-            ],
-            "gap": 0
-          },
-          {
-            "type": "space",
-            "size": 12
-          },
-          {
-            "type": "row",
-            "blocks": [
-              {
-                "type": "button",
-                "action": "lyrics",
-                "size": 42,
-                "color": "#FFFAFF",
-                "fill": "#1AFFFFFF"
-              },
-              {
-                "type": "space",
-                "grow": true
-              },
-              {
-                "type": "button",
-                "action": "audioLab",
-                "size": 42,
-                "color": "#FFFAFF",
-                "fill": "#1AFFFFFF"
-              },
-              {
-                "type": "space",
-                "grow": true
-              },
-              {
-                "type": "button",
-                "action": "otherMenu",
-                "size": 42,
-                "color": "#FFFAFF",
-                "fill": "#1AFFFFFF"
-              },
-              {
-                "type": "space",
-                "grow": true
-              },
-              {
-                "type": "button",
-                "action": "queue",
-                "size": 42,
-                "color": "#FFFAFF",
-                "fill": "#1AFFFFFF"
-              }
-            ],
-            "gap": 0
-          },
-          {
-            "type": "space",
-            "size": 8
-          },
-          {
-            "type": "volume",
-            "style": "pill",
-            "icons": true,
-            "color": "#DBDDF7",
-            "track": "#30FFFFFF",
-            "when": "volume"
-          },
-          {
-            "type": "space",
-            "size": 8
-          },
-          {
-            "type": "column",
-            "when": "peek",
-            "gap": 0,
-            "blocks": [
-              {
-                "type": "box",
-                "action": "queue",
-                "corner": 19,
-                "padding": 10,
-                "glass": 16,
-                "fill": "#241E274A",
-                "stroke": 0.6,
-                "strokeColor": "#38FFFFFF",
-                "when": "@hasNext",
-                "blocks": [
-                  {
-                    "type": "row",
-                    "gap": 10,
-                    "blocks": [
-                      {
-                        "type": "image",
-                        "image": "{nextCover}",
-                        "width": 34,
-                        "height": 34,
-                        "corner": 10
-                      },
-                      {
-                        "type": "text",
-                        "text": "NEXT",
-                        "wrap": true,
-                        "size": 10,
-                        "spacing": 0.12,
-                        "color": "$accent|#FFB3CE",
-                        "weight": "bold"
-                      },
-                      {
-                        "type": "text",
-                        "text": "{next}",
-                        "align": "start",
-                        "lines": 1,
-                        "size": 14,
-                        "color": "#FFFFFF"
-                      },
-                      {
-                        "type": "text",
-                        "text": "{nextLength}",
-                        "size": 11,
-                        "color": "#CFD4F1",
-                        "wrap": true
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "space",
-            "size": 4
-          }
-        ]
-      },
-      "lyricsPage": {
-        "background": [
-          {
-            "type": "image",
-            "image": "art/duet.webp",
-            "blur": 34
-          },
-          {
-            "type": "color",
-            "color": "#D50F112A"
-          }
-        ],
-        "dim": 0,
-        "padding": 24,
-        "scroll": true,
-        "blocks": [
-          {
-            "type": "text",
-            "text": "LYRICS",
-            "size": 12,
-            "color": "$accent|#FFB3CE",
-            "weight": "bold",
-            "align": "start",
-            "spacing": 0.1
-          },
-          {
-            "type": "space",
-            "size": 15
-          },
-          {
-            "type": "row",
-            "blocks": [
-              {
-                "type": "cover",
-                "width": 46,
-                "height": 46,
-                "corner": 13,
-                "shape": "rounded"
-              },
-              {
-                "type": "column",
-                "gap": 3,
-                "blocks": [
-                  {
-                    "type": "title",
-                    "size": 17,
-                    "weight": "bold",
-                    "align": "start",
-                    "color": "#FFFAFF",
-                    "lines": 1
-                  },
-                  {
-                    "type": "artist",
-                    "size": 14,
-                    "align": "start",
-                    "color": "#DBDDF7"
-                  }
-                ]
-              }
-            ],
-            "gap": 12
-          },
-          {
-            "type": "space",
-            "size": 14
-          },
-          {
-            "type": "lyrics",
-            "style": "flow",
-            "height": 300,
-            "size": 23,
-            "weight": "bold",
-            "color": "#DBDDF7",
-            "active": "$accent|#FFB3CE",
-            "edgeFade": true,
-            "gap": 16,
-            "activeScale": 1.05,
-            "pastOpacity": 0.45,
-            "nextOpacity": 0.7,
-            "linesAbove": 2,
-            "sweep": true,
-            "translation": true,
-            "seek": true
-          }
-        ]
-      },
-      "queuePage": {
-        "background": [
-          {
-            "type": "image",
-            "image": "art/duet.webp",
-            "blur": 34
-          },
-          {
-            "type": "color",
-            "color": "#D50F112A"
-          }
-        ],
-        "dim": 0,
-        "padding": 22,
-        "scroll": false,
-        "blocks": [
-          {
-            "type": "text",
-            "text": "UP NEXT",
-            "size": 12,
-            "color": "$accent|#FFB3CE",
-            "weight": "bold",
-            "align": "start",
-            "spacing": 0.1
-          },
-          {
-            "type": "space",
-            "size": 15
-          },
-          {
-            "type": "row",
-            "blocks": [
-              {
-                "type": "cover",
-                "width": 46,
-                "height": 46,
-                "corner": 13,
-                "shape": "rounded"
-              },
-              {
-                "type": "column",
-                "gap": 3,
-                "blocks": [
-                  {
-                    "type": "title",
-                    "size": 17,
-                    "weight": "bold",
-                    "align": "start",
-                    "color": "#FFFAFF",
-                    "lines": 1
-                  },
-                  {
-                    "type": "artist",
-                    "size": 14,
-                    "align": "start",
-                    "color": "#DBDDF7"
-                  }
-                ]
-              }
-            ],
-            "gap": 12
-          },
-          {
-            "type": "space",
-            "size": 14
-          },
-          {
-            "type": "queue",
-            "style": "mochy",
-            "nowPlaying": false,
-            "header": false
-          }
-        ]
-      },
-      "landscape": {
-        "background": [
-          {
-            "type": "image",
-            "image": "art/duet.webp",
-            "blur": 34
-          },
-          {
-            "type": "color",
-            "color": "#D50F112A"
-          }
-        ],
-        "side": {
-          "share": 0.44,
-          "height": 335,
-          "blocks": [
-            {
-              "type": "image",
-              "image": "art/duet.webp",
-              "height": 235,
-              "corner": 26,
-              "fit": "crop"
-            }
-          ]
-        },
-        "blocks": [
-          {
-            "type": "space",
-            "grow": true
-          },
-          {
-            "type": "row",
-            "blocks": [
-              {
-                "type": "cover",
-                "width": 56,
-                "height": 56,
-                "corner": 13,
-                "shape": "circle",
-                "when": "disc"
-              },
-              {
-                "type": "cover",
-                "width": 56,
-                "height": 56,
-                "corner": 13,
-                "shape": "rounded",
-                "when": "!disc"
-              },
-              {
-                "type": "column",
-                "gap": 3,
-                "blocks": [
-                  {
-                    "type": "title",
-                    "size": 21,
-                    "weight": "bold",
-                    "align": "start",
-                    "color": "#FFFAFF",
-                    "lines": 1
-                  },
-                  {
-                    "type": "artist",
-                    "size": 14,
-                    "align": "start",
-                    "color": "#DBDDF7"
-                  }
-                ]
-              },
-              {
-                "type": "button",
-                "action": "like",
-                "size": 44,
-                "color": "#FFFAFF",
-                "fill": "#1AFFFFFF"
-              }
-            ],
-            "gap": 12
-          },
-          {
-            "type": "space",
-            "size": 8
           }
         ],
         "controls": {
-          "padding": 18,
+          "padding": 16,
           "blocks": [
             {
               "type": "progress",
-              "style": "pill",
-              "seek": true,
+              "style": "line",
+              "color": "#FFBA9E",
+              "track": "#70838190",
               "times": false,
-              "color": "$accent|#FFB3CE",
-              "track": "#45FFFFFF"
+              "seek": true
             },
             {
-              "type": "row",
-              "blocks": [
-                {
-                  "type": "time",
-                  "show": "elapsed",
-                  "align": "start",
-                  "size": 12,
-                  "color": "#DBDDF7"
-                },
-                {
-                  "type": "time",
-                  "show": "length",
-                  "align": "end",
-                  "size": 12,
-                  "color": "#DBDDF7"
-                }
-              ],
-              "gap": 0
-            },
-            {
-              "type": "space",
-              "size": 6
-            },
-            {
-              "type": "row",
-              "blocks": [
-                {
-                  "type": "button",
-                  "action": "shuffle",
-                  "size": 42,
-                  "color": "#FCF7FF",
-                  "fill": "#00000000"
-                },
-                {
-                  "type": "space",
-                  "grow": true
-                },
-                {
-                  "type": "button",
-                  "action": "previous",
-                  "size": 52,
-                  "color": "#FCF7FF",
-                  "fill": "#00000000"
-                },
-                {
-                  "type": "space",
-                  "grow": true
-                },
-                {
-                  "type": "button",
-                  "action": "playPause",
-                  "size": 70,
-                  "color": "#101129",
-                  "fill": "$accent|#FFB3CE"
-                },
-                {
-                  "type": "space",
-                  "grow": true
-                },
-                {
-                  "type": "button",
-                  "action": "next",
-                  "size": 52,
-                  "color": "#FCF7FF",
-                  "fill": "#00000000"
-                },
-                {
-                  "type": "space",
-                  "grow": true
-                },
-                {
-                  "type": "button",
-                  "action": "repeat",
-                  "size": 42,
-                  "color": "#FCF7FF",
-                  "fill": "#00000000"
-                }
-              ],
-              "gap": 0
-            },
-            {
-              "type": "row",
-              "blocks": [
-                {
-                  "type": "button",
-                  "action": "lyrics",
-                  "size": 42,
-                  "color": "#FFFAFF",
-                  "fill": "#1AFFFFFF"
-                },
-                {
-                  "type": "space",
-                  "grow": true
-                },
-                {
-                  "type": "button",
-                  "action": "audioLab",
-                  "size": 42,
-                  "color": "#FFFAFF",
-                  "fill": "#1AFFFFFF"
-                },
-                {
-                  "type": "space",
-                  "grow": true
-                },
-                {
-                  "type": "button",
-                  "action": "otherMenu",
-                  "size": 42,
-                  "color": "#FFFAFF",
-                  "fill": "#1AFFFFFF"
-                },
-                {
-                  "type": "space",
-                  "grow": true
-                },
-                {
-                  "type": "button",
-                  "action": "queue",
-                  "size": 42,
-                  "color": "#FFFAFF",
-                  "fill": "#1AFFFFFF"
-                }
-              ],
-              "gap": 0
+              "type": "controls",
+              "style": "plain",
+              "size": 52,
+              "color": "#FFF9F6"
             }
           ]
         }
-      },
-      "tablet": {
-        "side": {
-          "share": 0.45,
-          "blocks": [
-            {
-              "type": "image",
-              "image": "art/duet.webp",
-              "height": 235,
-              "corner": 26,
-              "fit": "crop"
-            }
-          ]
-        },
-        "background": [
-          {
-            "type": "image",
-            "image": "art/duet.webp",
-            "blur": 34
-          },
-          {
-            "type": "color",
-            "color": "#D50F112A"
-          }
-        ],
-        "blocks": [
-          {
-            "type": "space",
-            "grow": true
-          },
-          {
-            "type": "row",
-            "blocks": [
-              {
-                "type": "cover",
-                "width": 56,
-                "height": 56,
-                "corner": 13,
-                "shape": "circle",
-                "when": "disc"
-              },
-              {
-                "type": "cover",
-                "width": 56,
-                "height": 56,
-                "corner": 13,
-                "shape": "rounded",
-                "when": "!disc"
-              },
-              {
-                "type": "column",
-                "gap": 3,
-                "blocks": [
-                  {
-                    "type": "title",
-                    "size": 21,
-                    "weight": "bold",
-                    "align": "start",
-                    "color": "#FFFAFF",
-                    "lines": 1
-                  },
-                  {
-                    "type": "artist",
-                    "size": 14,
-                    "align": "start",
-                    "color": "#DBDDF7"
-                  }
-                ]
-              },
-              {
-                "type": "button",
-                "action": "like",
-                "size": 44,
-                "color": "#FFFAFF",
-                "fill": "#1AFFFFFF"
-              }
-            ],
-            "gap": 12
-          },
-          {
-            "type": "space",
-            "size": 8
-          }
-        ]
       }
     }
   ],
   "lockScreen": {
-    "id": "platform",
-    "name": "Alya FM • Last Train",
+    "id": "gold",
+    "name": "Golden Hour",
     "background": [
       {
         "type": "image",
-        "image": "art/station.webp"
+        "image": "art/gold.webp"
       },
       {
-        "type": "gradient",
-        "colors": [
-          "#63101935",
-          "#00101935",
-          "#06101935",
-          "#D90D1026",
-          "#FE0C0D20"
-        ]
+        "type": "color",
+        "color": "#49210920"
       }
     ],
     "dim": 0,
@@ -3885,7 +1404,7 @@
   },
   "appBackground": {
     "type": "image",
-    "image": "art/station.webp",
+    "image": "art/gold.webp",
     "blur": 8,
     "dim": 0.7,
     "opacity": 0.94,
@@ -3894,19 +1413,6 @@
       "library",
       "search"
     ]
-  },
-  "overlay": {
-    "kind": "snow",
-    "amount": "$snow",
-    "size": 4,
-    "speed": 34,
-    "wind": 9,
-    "colors": [
-      "#CCFFFFFF",
-      "#99E5E7FF"
-    ],
-    "overPlayer": "flakes",
-    "pile": false
   },
   "pages": [
     {
@@ -4137,25 +1643,8 @@
           ]
         },
         {
-          "type": "settings",
-          "title": "Player",
-          "keys": [
-            "accent",
-            "peek",
-            "line",
-            "volume",
-            "signal",
-            "disc"
-          ]
-        },
-        {
-          "type": "settings",
-          "title": "Effects",
-          "keys": [
-            "wave",
-            "flakes",
-            "snow"
-          ]
+          "type": "setting",
+          "key": "accent"
         }
       ],
       "background": {
@@ -4173,7 +1662,7 @@
         "space": 18
       },
       "inSettings": true,
-      "subtitle": "Choose screens, colors and playback details"
+      "subtitle": "Home, library and accent color"
     }
   ],
   "actions": [

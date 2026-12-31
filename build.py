@@ -1,89 +1,115 @@
-import json, zipfile, pathlib
-root=pathlib.Path('module')
-def b(type,**kwargs):return dict(type=type,**kwargs)
-def sp(n):return b('space',size=n)
-def row(*blocks,gap=0):return b('row',blocks=blocks,gap=gap)
-def btn(action,size=44,color='#FCF7FF',fill='#00000000'):return b('button',action=action,size=size,color=color,fill=fill)
-grow=b('space',grow=True)
-def info(size,muted):
- return b('column',gap=3,blocks=[b('title',size=size,weight='bold',align='start',color='#FFFAFF',lines=1),b('artist',size=14 if size>16 else 12,align='start',color=muted)])
-pink='#FFB3CE'
-ink='#FFFAFF'
-night='#101129'
-muted='#DBDDF7'
-settings=[
- dict(key='accent',label='Ribbon color',type='select',default=pink,options=[dict(value=c,label=l) for c,l in [(pink,'Rose'),('#ABDEFF','Ice'),('#D2BCFF','Lilac'),('#FFD2AC','Apricot')]]),
- dict(key='snow',label='Snowfall',type='slider',min=0,max=1,step=.05,default=.2),
- *[dict(key=k,label=l,type='toggle',default=v) for k,l,v in [('flakes','Snow over player','true'),('wave','Audio visualizer','true'),('disc','Round album art','false'),('line','Current lyric','false'),('volume','Volume control','false')]]
-]
-a='$accent|'+pink
-def label(s,size=11,col=muted,**kw):
- return b('text',text=s,size=size,color=col,weight='bold',align='start',spacing=.1,**kw)
-def cover(n):
- return b('cover',width=n,height=n,corner=13,shape='rounded')
-def switch(k,first,second):
- return [dict(first,**{'when':k}),dict(second,**{'when':'!'+k})]
-def head(title):
- return [label(title,12,a),sp(15),row(cover(46),info(17,muted),gap=12),sp(14)]
-def action(name,sz=42):
- return btn(name,sz,ink,'#1AFFFFFF')
-def make(key,name,num,base):
- art='art/'+key+'.webp'
- shade=b('gradient',colors=['#63101935','#00101935','#06101935','#D90D1026','#FE0C0D20'])
- bg=[b('image',image=art),shade] if key=='station' else [b('image',image=art,blur=42),b('gradient',colors=[base,'#E8101227','#FF0C0D20'])]
- title=row(label('FM '+num+'   /   '+name.upper(),11,ink),btn('customise',40,ink,'#38111936'))
- song=row(*switch('disc',dict(cover(56),shape='circle'),cover(56)),info(21,muted),action('like',44),gap=12)
- wave=row(label('ALYA FM',10,a,wrap=True),b('visualizer',style='mirror',height=22,count=34,color=a,fill=.65),gap=14)
- status=[dict(wave,**{'when':'wave'}),b('text',text='{line}',color=ink,size=15,lines=1,align='start',**{'when':'line'}),sp(9),song,sp(12)]
- still=b('image',image=art,height=216,corner=26,fit='crop')
- main=[grow]+([] if key=='station' else [still,grow])+status
- controls=[b('progress',style='pill',seek=True,times=False,color=a,track='#45FFFFFF'),row(b('time',show='elapsed',align='start',size=12,color=muted),b('time',show='length',align='end',size=12,color=muted)),sp(6),
- row(btn('shuffle',42),grow,btn('previous',52),grow,btn('playPause',70,night,a),grow,btn('next',52),grow,btn('repeat',42)),sp(12),
- row(action('lyrics'),grow,action('audioLab'),grow,action('otherMenu'),grow,action('queue')),sp(8),
- b('volume',style='pill',icons=True,color=muted,track='#30FFFFFF',**{'when':'volume'}),sp(8)]
- pagebg=[b('image',image=art,blur=34),b('color',color='#D50F112A')]
- lines=dict(background=pagebg,dim=0,padding=24,scroll=True,blocks=head('LYRICS')+[b('lyrics',style='flow',height=300,size=23,weight='bold',color=muted,active=a,edgeFade=True,gap=16,activeScale=1.05,pastOpacity=.45,nextOpacity=.7,linesAbove=2,sweep=True,translation=True,seek=True)])
- queue=dict(background=pagebg,dim=0,padding=22,scroll=True,blocks=head('UP NEXT')+[b('queue',limit=16,covers=True,coverSize=44,corner=11,times=True,nowPlaying=False,tap='play',gap=10,height=320,empty='Your queue is empty')])
- return dict(id=key,name='Alya FM • '+name,padding=24,designWidth=390,maxFit=1.25,align='center',background=bg,dim=0,handle=False,header=[title],menuButton=dict(side='start',color=ink,fill='#42101935'),customise=dict(title='Alya FM',settings=[x['key'] for x in settings]),blocks=main,controls=dict(padding=24,blocks=controls),lyricsPage=lines,queuePage=queue,
- landscape=dict(background=pagebg,side=dict(share=.44,height=335,blocks=[dict(still,height=235)]),blocks=[grow,song,sp(8)],controls=dict(padding=18,blocks=controls[:4]+[controls[5]])))
-players=[make('station','Last Train','A','#48152145'),make('blue','Blue Hour','B','#86203D75'),make('duet','Piano Duet','C','#97643354')]
-theme=dict(corners='mochy',blur=True,coverTint=False,colors=dict(background=night,surface='#20233F',ink=ink,muted='#BEC5E4',accent=a,line='#464967',press='#604461'),controls={'switch':dict(width=50,height=28,inset=3,thumbWidth=22,thumbHeight=22,on=a,off='#525674'),'select':dict(style='popup')})
-bar=dict(tabs=['home','search','library','settings'],height=60,side=16,corner=30,glass=True,fill='#D4141630',labels='selected',iconSize=23,color=muted,active=a,indicator=dict(type='pill',color='#23FFAFCD'))
-mini=dict(height=64,side=16,padding=4,align='start',blocks=[info(14,muted),btn('playPause',40,night,a),btn('next',36)])
-lock=dict(id='platform',name='Alya FM • Last Train',background=players[0]['background'],dim=0,padding=26,blocks=[grow,label('ALYA FM',11,a),sp(10),info(24,muted),sp(12),b('progress',color=a),b('controls',style='plain',size=58,color=ink),sp(18)])
-m=dict(id='skrepka56.alya.afterhours',name='Alya FM',version='3.0.0',author='skrepka56',description='Last Train, Blue Hour and Piano Duet. A Roshidere fan look with adjustable snowfall, ribbon colors and a matching lock screen.',icon='icon.webp',banner='banner.webp',flairs=['Anime','Roshidere','Dark'],settings=settings,font=dict(regular='fonts/DMSans_400Regular.ttf',bold='fonts/DMSans_700Bold.ttf',scope='app'),theme=theme,bar=bar,mini=mini,player=players[0],players=players[1:],lockScreen=lock,appBackground=b('image',image='art/station.webp',blur=8,dim=.7,opacity=.94,screens=['home','library','search']),overlay=dict(kind='snow',amount='$snow',size=4,speed=34,wind=9,colors=['#CCFFFFFF','#99E5E7FF'],overPlayer='flakes',pile=False))
-from radio import extend
-extend(m)
+"""Build both Mochy player layouts from the v3 app theme."""
+from pathlib import Path
+from zipfile import ZipFile,ZipInfo,ZIP_DEFLATED
+import json,base64
+root=Path('module')
+m=json.loads(Path('base/v3.json').read_text())
+clear='#00000000'
+red='#C1091C'
+peach='#FFBA9E'
+paper='#FCF6F0'
+white='#FFF9F6'
+black='#100E10'
+def b(kind,**attrs):return dict(type=kind,**attrs)
+def gap(n):return b('space',size=n)
+spring=b('space',grow=True)
+def row(*xs,space=0):return b('row',blocks=list(xs),gap=space)
+def stack(h,*xs):return b('stack',height=h,blocks=list(xs),align='center')
+def icon(code):return 'ui/'+code+'.png'
+def pic(code,size,**attrs):return b('image',image=icon(code),width=size,height=size,corner=0,fit='fit',**attrs)
+def button(action,size,color,asset=None,on=None,fill=clear):
+    v=b('button',action=action,color=color,fill=fill,size=size)
+    if asset:v['image']=icon(asset)
+    if on:v['imageOn']=icon(on)
+    return v
+def label(text,size,color,**fields):return b('text',text=text,color=color,size=size,**fields)
+def lyric_area():
+    # The three fields are populated by Mochy's live lyric clock.
+    return [b('box',padding=9,gap=8,corner=0,fill=clear,action='lyrics',when='@lyrics',blocks=[
+        label('{prevLine}',16,'#CCEBD4D9',align='start',lines=1),
+        label('{line}',29,white,align='start',lines=2,weight='bold',spacing=-.025),
+        label('{nextLine}',16,'#CCEBD4D9',align='start',lines=1)])]
+def tabs():
+    def tab(key,title):
+        return b('box',direction='row',gap=8,fill=clear,padding=0,corner=10,height=44,action=key,
+            blocks=[spring,pic('b'+key,18),label(title,15,black,wrap=True,weight='semibold'),spring])
+    return [gap(18),b('shape',height=1,color=black),row(tab('lyrics','Lyrics'),b('shape',width=1,height=20,color='#80504040'),tab('queue','Queue'))]
+def layout(gold):
+    name='Golden Hour' if gold else 'Red Ribbon'
+    key='gold' if gold else 'ribbon'
+    accent=peach if gold else red
+    ink=white if gold else black
+    sub='#F6DFE4' if gold else '#24191A'
+    prefix='w' if gold else 'b'
+    active='g' if gold else 'r'
+    margin=14 if gold else 20
+    pad=16 if gold else 0
+    side=72 if gold else 84
+    art='art/'+key+'.webp'
+    meta=row(b('cover',width=side,height=side,corner=8,shape='rounded'),
+             b('column',gap=2,blocks=[
+                 b('title',size=23 if gold else 30,align='start',weight='bold',lines=1,color=ink,spacing=-.045),
+                 b('artist',size=16 if gold else 18,align='start',weight='normal',lines=1,color=sub)]),
+             button('like',44,accent,None,active+'like'),space=12)
+    # 390dp design width, 40dp per timestamp. The marker travels exactly the seek rail.
+    radius=(390-2*(margin+pad)-80)/2-1.5
+    motion=dict(clock='progress',run='always',easing='linear',keyframes={'from':{'x':-radius},'to':{'x':radius}})
+    marker=b('shape',shape='circle',width=13,height=13,color=accent,animate=motion) if gold else pic('rbow',25,animate=motion)
+    rail=stack(30,b('progress',style='line',times=False,seek=True,color=accent,track='#65FFFFFF' if gold else '#E2BFC5'),marker)
+    def clock(show):
+        return b('box',width=40,padding=0,gap=0,fill=clear,corner=0,blocks=[
+            b('time',show=show,size=12,color=ink,align='start' if show=='elapsed' else 'end')])
+    time=row(clock('elapsed'),rail,clock('length'))
+    primary=button('playPause',60 if gold else 56,'#502235' if gold else white,'dplay' if gold else 'wplay','dpause' if gold else 'wpause',accent)
+    if not gold:
+        primary=b('box',width=86,corner=30,padding=0,gap=0,fill=red,blocks=[primary])
+    def keybtn(action):
+        return button(action,46,ink,prefix+action,active+action if action in ['repeat','shuffle'] else None)
+    transport=row(keybtn('shuffle'),spring,keybtn('previous'),spring,primary,spring,keybtn('next'),spring,keybtn('repeat'))
+    deck=[meta,gap(10 if gold else 15),time,gap(9 if gold else 14),transport]
+    if gold:
+        deck=[b('box',padding=pad,corner=23,glass=24,colors=['#945D384A','#913D293A'],stroke=1,strokeColor='#60F7DEE6',gap=0,blocks=deck),gap(12)]
+    else:deck+=tabs()
+    menuInk=white if gold else red
+    code='w' if gold else 'r'
+    header=[label('Alya FM',22,menuInk,weight='bold',align='center',x=-5),button('otherMenu',38,menuInk,code+'more')]
+    bg=b('image',image=art)
+    fill='#301829' if gold else paper
+    pager=dict(background=b('color',color=fill),padding=22,dim=0)
+    qp=dict(**pager,blocks=[label('Queue',24,ink,weight='bold',align='start'),gap(12),b('queue',style='mochy',nowPlaying=False)])
+    lp=dict(**pager,blocks=[b('lyrics',style='flow',height=360,align='start',size=22,active=accent,color=ink,seek=True,linesAbove=2,pastOpacity=.5,nextOpacity=.7,edgeFade=True,gap=14,translation=True,sweep=True)])
+    # Side layouts keep the portrait out of the transport panel.
+    wide=dict(background=b('color',color=fill),side=dict(share=.44,blocks=[b('image',image=art,fit='fit',corner=16,height=300)]),
+              blocks=[spring,meta,gap(6)],controls=dict(padding=16,blocks=[b('progress',style='line',color=accent,track='#70838190',times=False,seek=True),b('controls',style='plain',size=52,color=ink)]))
+    return dict(id=key,name=name,designWidth=390,maxFit=1.45,background=bg,dim=0,padding=margin,align='center',handle=False,
+        menuButton=dict(side='start',image=icon(code+'down'),imageScale=.54,size=38,color=menuInk,fill=clear,turn=False),
+        header=header,blocks=[spring]+(lyric_area()+[gap(16)] if gold else [gap(1)]),
+        controls=dict(padding=margin,blocks=deck),lyricsPage=lp,queuePage=qp,landscape=wide,tablet=wide)
+m.update(version='4.0.0',description='Red Ribbon with Alya and Golden Hour with Masha. Two player styles, live lyrics, album art and playback controls.',player=layout(False),players=[layout(True)])
+m['font']={'regular':'fonts/DMSans_400Regular.ttf','bold':'fonts/DMSans_700Bold_Italic.ttf'}
+m['appBackground']['image']='art/gold.webp'
+m['lockScreen'].update(id='gold',name='Golden Hour',background=[b('image',image='art/gold.webp'),b('color',color='#49210920')])
+m.pop('overlay',None)
+m['settings']=[s for s in m['settings'] if s['key'] in ('accent','studio','collectionView','hero','dial','shelf')]
+m['pages'][2]['blocks']=m['pages'][2]['blocks'][:2]+[b('setting',key='accent')]
+m['pages'][2]['subtitle']='Home, library and accent color'
+m['pages'][2]['blocks'][1]['keys']=['studio','collectionView','hero']
 (root/'manifest.json').write_text(json.dumps(m,indent=2,ensure_ascii=False)+'\n')
+Path('manifest.json').write_bytes((root/'manifest.json').read_bytes())
 out='mochy-alya.mochyymodule.zip'
-with zipfile.ZipFile(out,'w',8) as z:
- for p in sorted(root.rglob('*')):
-  if p.is_file():
-   entry=zipfile.ZipInfo(p.relative_to(root).as_posix(),(2026,12,30,0,0,0))
-   z.writestr(entry,p.read_bytes(),compress_type=8)
-with zipfile.ZipFile(out) as z:
- assert not z.testzip()
- d=json.loads(z.read('manifest.json'))
- assert len(z.namelist())<=200 and sum(i.file_size for i in z.infolist())<48*1024**2
- def check(v):
-  if isinstance(v,dict):
-   if 'blocks' in v:assert 0<len(v['blocks'])<=40
-   for item in v.values():check(item)
-  elif isinstance(v,list):
-   for i in v:check(i)
-  elif isinstance(v,str) and v.endswith(('.webp','.ttf')):assert z.read(v)
- check(d)
- print(z.namelist())
-import base64
-html=pathlib.Path('demo.template.html').read_text()
-def embed(tag,path,mime):
- global html
- html=html.replace('@'+tag+'@','data:'+mime+';base64,'+base64.b64encode(pathlib.Path(path).read_bytes()).decode())
-embed('studio','module/banner.webp','image/webp')
-for i,k in enumerate(['station','blue','duet']):
- embed(k,'module/art/'+k+'.webp','image/webp')
- embed('song'+str(i),k+'.mp3','audio/mpeg')
-for k,v in [('regular','400Regular'),('bold','700Bold')]:
- embed(k,'module/fonts/DMSans_'+v+'.ttf','font/ttf')
-html=html.replace('@colors@',json.dumps(settings[0]['options'])).replace('</html>','<!--\n'+(root/'fonts/OFL.txt').read_text()+'\n--></html>')
-pathlib.Path('mochy-alya.html').write_text(html)
+with ZipFile(out,'w') as z:
+    for path in sorted(root.rglob('*')):
+        if path.is_file():
+            z.writestr(ZipInfo(path.relative_to(root).as_posix(),(2026,12,31,0,0,0)),path.read_bytes(),compress_type=ZIP_DEFLATED)
+with ZipFile(out) as z:
+    assert z.testzip() is None
+    def check(v,depth=0):
+        if isinstance(v,dict):
+            if 'blocks' in v:
+                assert len(v['blocks'])<=40 and depth<4,(depth,v['type'])
+            for k,x in v.items():check(x,depth+1 if k=='blocks' and 'type' in v else depth)
+        elif isinstance(v,list):
+            for x in v:check(x,depth)
+        elif isinstance(v,str) and v.endswith(('.ttf','.png','.webp')):assert z.read(v)
+    check(m)
+    print('ZIP OK',len(z.namelist()),'files')

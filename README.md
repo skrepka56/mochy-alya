@@ -1,57 +1,32 @@
 # Alya FM
 
-A fan-made **Mochy Music** theme inspired by *Alya Sometimes Hides Her Feelings in Russian*.
+Two illustrated players for Mochy Music, inspired by *Alya Sometimes Hides Her Feelings in Russian*.
 
-![Illustrated preview of Home, Studio and Last Train](players.png)
+![Design preview of Red Ribbon with Alya and Golden Hour with Masha](players.png)
 
-[Download the Android module](https://github.com/skrepka56/mochy-alya/raw/refs/heads/main/mochy-alya.mochyymodule.zip) · [Download the offline HTML demo](https://github.com/skrepka56/mochy-alya/raw/refs/heads/main/mochy-alya.html) · [Source kit](https://github.com/skrepka56/mochy-alya/raw/refs/heads/main/mochy-alya-source.zip)
+[Android module](https://github.com/skrepka56/mochy-alya/raw/refs/heads/main/mochy-alya.mochyymodule.zip) · [Interactive HTML demo](https://github.com/skrepka56/mochy-alya/raw/refs/heads/main/mochy-alya.html) · [Source kit](https://github.com/skrepka56/mochy-alya/raw/refs/heads/main/mochy-alya-source.zip)
 
-## School radio club
+## Choose a player
 
-**Home** puts search and three music shelves next to the studio artwork. Choose Recent for speed dial and listening history, Favorites for liked songs, or Discover for Mochy recommendations.
+**Red Ribbon** pairs Alya’s silver hair and red ribbon with bold type on ivory. The bow follows playback. Tap Lyrics or Queue below the controls to switch pages.
 
-**Your library** keeps playlists, artists, albums and songs one tap away. Switch between Saved, Offline and Local to find music on your device.
+**Golden Hour** places Masha in a sunset classroom. A translucent plum panel holds the album art and controls. When synced lyrics are available, tap the lyric area to open the full view. The space stays clear when lyrics are unavailable.
 
-**Alya FM studio** in settings lets you restore the original Home or Library independently. Hide the illustration for a compact home screen, set snowfall to zero for a calmer look, or turn off the next-track shortcut on small screens.
+## Install or update
 
-## Choose a scene
+1. Download **mochy-alya.mochyymodule.zip** and keep it zipped.
+2. Open **Settings → Module Manager → Add modules → Add from a file** in Mochy. Enable **Alya FM**. Existing GitHub installs can check for updates instead.
+3. Long-press the expanded player and select **Red Ribbon** or **Golden Hour**. The old player styles have been retired. The module ID is unchanged.
+4. In the Alya FM settings, turn the custom Home and Library screens on or off individually.
 
-| Style | Setting |
-| --- | --- |
-| **Studio** | Your album on a rotating record in the school radio booth |
-| **Last Train** | A full-screen portrait of Alya at a snowy platform |
-| **Blue Hour** | Headphones in an empty classroom at dusk |
-| **Piano Duet** | Alya and Masachika sharing earphones at sunset |
+## Preview
 
-Each player has its own lyrics and queue views with shared controls. The theme also includes a lock screen player, navigation bar, mini player, dark surfaces, DM Sans, a quick favorite button and an optional next-track card that opens the queue.
+Open the downloaded HTML in a modern browser. On mobile use the selector above the player. Both views share one playback session. Tap Play to start a short original demo, use the queue or add a local audio file. The HTML uses sample artwork and lyrics. Local audio stays on your device. The Android ZIP contains no demo music or scripts.
 
-## Install on Android
+The preview image is a design render. The native player uses real track metadata, cover art, playback position and lyrics. Its spacing, fonts, blur and cropping can vary by device and Mochy version. Landscape and tablet layouts use a compact split view. Android device testing is still pending.
 
-1. Save **mochy-alya.mochyymodule.zip** without extracting it.
-2. In Mochy Music, open **Settings → Module Manager → Add modules → Add from a file**.
-3. Select the ZIP and enable **Alya FM**. Move it above other looks if their colors or navigation bar take priority.
-4. Long-press the expanded player to pick a style. Use **Customize** to choose Rose, Ice, Lilac or Apricot, adjust snowfall, and toggle the visualizer, round artwork, current line or volume bar.
-5. Optionally select **Alya FM • Last Train** in Mochy's lock screen player settings.
+## Build
 
-Disable the module to restore the previous look. Installing a newer ZIP with the same ID updates this theme in place. The module contains local artwork, fonts and a JSON manifest. No JavaScript, external requests or audio files run inside Mochy.
+Extract **mochy-alya-source.zip**. Run `python3 build.py` to build and validate the Android archive. The source kit includes the base app settings and all assets. To rebuild the previews with Node and Sharp installed, run `node poster.cjs`, then `node test.cjs` for logic checks. The optional `icons.cjs` script renders the transport icons.
 
-## Try it offline
-
-Save **mochy-alya.html** and open it in a modern browser. Press Play, open the queue, tap a sample lyric to seek, or add audio files from your device. The three short instrumentals and sample lines are original demo material. The HTML simulates Home and the four players. Tap a track to expand the player. Local replaces Discover in this offline demo. Android uses Mochy's own playback, queue, audio lab and lyrics. The banner is an illustrative layout preview.
-
-## Build and verify
-
-Extract **mochy-alya-source.zip** and run the following inside the extracted directory.
-
-```sh
-python3 build.py
-node test.cjs
-```
-
-Edit radio.py or build.py to change the generated manifest. The build uses the Python standard library. The optional poster generator requires Sharp. The archive checks cover file integrity, local asset references and block counts. The demo smoke tests use stand-in DOM elements. On-device Android testing is pending. Please include your app version, phone model, player style and screenshot in layout reports.
-
-## Credits
-
-By skrepka56. Unofficial fan project. Character rights belong to their respective owners. Artwork and instrumental clips were generated with AI for this project. DM Sans is bundled under the SIL Open Font License in module/fonts/OFL.txt.
-
-[Mochy Music module guide](https://mochy.fun/wiki/#modules-player)
+Unofficial fan project by skrepka56. Character rights belong to their owners. Portraits, sample artwork and demo instrumentals were made with AI. DM Sans is bundled under the SIL Open Font License. See module/fonts/OFL.txt.
