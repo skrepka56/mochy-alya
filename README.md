@@ -1,32 +1,35 @@
 # Alya FM
 
-Two illustrated players for Mochy Music, inspired by *Alya Sometimes Hides Her Feelings in Russian*.
+![Alya FM • Red Ribbon and Golden Hour • player layout preview](Alya-FM.png)
 
-![Design preview of Red Ribbon with Alya and Golden Hour with Masha](players.png)
+Two unofficial themes for **Mochy Music on Android**, inspired by *Alya Sometimes Hides Her Feelings in Russian*. Each ZIP includes a full player, mini player, navigation bar, Home and Library.
 
-[Android module](https://github.com/skrepka56/mochy-alya/raw/refs/heads/main/mochy-alya.mochyymodule.zip) · [Interactive HTML demo](https://github.com/skrepka56/mochy-alya/raw/refs/heads/main/mochy-alya.html) · [Source kit](https://github.com/skrepka56/mochy-alya/raw/refs/heads/main/mochy-alya-source.zip)
+## Choose one theme · 4.0.1
 
-## Choose a player
+| Theme | What changes | Download |
+| --- | --- | --- |
+| **Red Ribbon** | Alya on ivory, a red bow on the seek bar, and dedicated Lyrics and Queue buttons | [Red Ribbon ZIP](https://github.com/skrepka56/mochy-alya/raw/refs/heads/main/RedRibbon-4.0.1.mochyymodule.zip) |
+| **Golden Hour** | Masha in a sunset classroom, plum controls and a live lyric preview when synced lyrics are available | [Golden Hour ZIP](https://github.com/skrepka56/mochy-alya/raw/refs/heads/main/GoldenHour-4.0.1.mochyymodule.zip) |
 
-**Red Ribbon** pairs Alya’s silver hair and red ribbon with bold type on ivory. The bow follows playback. Tap Lyrics or Queue below the controls to switch pages.
+## Install
 
-**Golden Hour** places Masha in a sunset classroom. A translucent plum panel holds the album art and controls. When synced lyrics are available, tap the lyric area to open the full view. The space stays clear when lyrics are unavailable.
+1. Download one ZIP above. Keep it zipped. GitHub’s **Code → Download ZIP** contains the repository and cannot be imported as a module.
+2. Open **Settings → Module Manager** in Mochy. Disable the previous Alya FM or any other active player theme.
+3. Choose **Add modules → Add from a file**, select the ZIP and enable it.
+4. Play a song and tap the mini player to expand it. You can turn Home and Library off individually in the module settings.
 
-## Install or update
+**Upgrading from 4.0.0?** The two themes now have separate IDs. Import your choice manually. To switch later, disable one before enabling the other. The unversioned module ZIP in this repository is Red Ribbon.
 
-1. Download **mochy-alya.mochyymodule.zip** and keep it zipped.
-2. Open **Settings → Module Manager → Add modules → Add from a file** in Mochy. Enable **Alya FM**. Existing GitHub installs can check for updates instead.
-3. Long-press the expanded player and select **Red Ribbon** or **Golden Hour**. The old player styles have been retired. The module ID is unchanged.
-4. In the Alya FM settings, turn the custom Home and Library screens on or off individually.
+## What changed
 
-## Preview
+Some phones showed only the artwork in 4.0.0. Track details, the seek bar and playback buttons now live in the main player layout. Home uses a single portrait and a Now Playing card. The old split banner and empty pinned section are gone.
 
-Open the downloaded HTML in a modern browser. On mobile use the selector above the player. Both views share one playback session. Tap Play to start a short original demo, use the queue or add a local audio file. The HTML uses sample artwork and lyrics. Local audio stays on your device. The Android ZIP contains no demo music or scripts.
+The image above is a layout preview with sample track data. Actual Android spacing and fonts may vary. The [older HTML demo](https://github.com/skrepka56/mochy-alya/raw/refs/heads/main/mochy-alya.html) and players.png illustrate the original 4.0.0 concept. They use sample content and do not show the current Android layout.
 
-The preview image is a design render. The native player uses real track metadata, cover art, playback position and lyrics. Its spacing, fonts, blur and cropping can vary by device and Mochy version. Landscape and tablet layouts use a compact split view. Android device testing is still pending.
+If anything looks off, [open an issue](https://github.com/skrepka56/mochy-alya/issues/new) with your theme, Mochy version, phone model and a screenshot with private details hidden.
 
-## Build
+## Build and verification
 
-Extract **mochy-alya-source.zip**. Run `python3 build.py` to build and validate the Android archive. The source kit includes the base app settings and all assets. To rebuild the previews with Node and Sharp installed, run `node poster.cjs`, then `node test.cjs` for logic checks. The optional `icons.cjs` script renders the transport icons.
+Run `python3 build.py` from a fresh checkout. The script extracts the 4.0.0 base from mochy-alya-source.zip, builds both themes and checks the archive contents and player blocks in portrait, landscape and tablet layouts. ZIP timestamps may differ between builds. [SHA256SUMS](SHA256SUMS) applies to the published files. Device coverage is limited.
 
-Unofficial fan project by skrepka56. Character rights belong to their owners. Portraits, sample artwork and demo instrumentals were made with AI. DM Sans is bundled under the SIL Open Font License. See module/fonts/OFL.txt.
+Fan project by **skrepka56**. Character rights belong to their respective owners. The illustrations and demo audio were generated with AI. The module ZIPs contain no audio or executable scripts. DM Sans is distributed with its SIL Open Font License in fonts/OFL.txt.
