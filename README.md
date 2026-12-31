@@ -1,6 +1,6 @@
 # Alya FM
 
-![Alya FM • Red Ribbon and Golden Hour • player layout preview](Alya-FM.png)
+![Alya FM • Red Ribbon and Golden Hour • Android screenshots](Alya-FM.png)
 
 Two unofficial themes for **Mochy Music on Android**, inspired by *Alya Sometimes Hides Her Feelings in Russian*. Each ZIP includes a full player, mini player, navigation bar, Home and Library.
 
@@ -24,7 +24,7 @@ Two unofficial themes for **Mochy Music on Android**, inspired by *Alya Sometime
 
 Some phones showed only the artwork in 4.0.0. Track details, the seek bar and playback buttons now live in the main player layout. Home uses a single portrait and a Now Playing card. The old split banner and empty pinned section are gone.
 
-The image above is a layout preview with sample track data. Actual Android spacing and fonts may vary. The [older HTML demo](https://github.com/skrepka56/mochy-alya/raw/refs/heads/main/mochy-alya.html) and players.png illustrate the original 4.0.0 concept. They use sample content and do not show the current Android layout.
+These are Android screenshots of both themes playing the same track. Spacing may vary on other devices. The [older HTML demo](https://github.com/skrepka56/mochy-alya/raw/refs/heads/main/mochy-alya.html) and players.png illustrate the original 4.0.0 concept. They use sample content and do not show the current Android layout.
 
 If anything looks off, [open an issue](https://github.com/skrepka56/mochy-alya/issues/new) with your theme, Mochy version, phone model and a screenshot with private details hidden.
 
